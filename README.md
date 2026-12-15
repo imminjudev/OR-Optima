@@ -77,7 +77,7 @@ OR-Optima는 제한된 수술실, 의료진 및 의료 장비를 효율적으로
 - [x] Phase 02. Problem Modeling
 - [x] Phase 03. Data Generation
 - [x] Phase 04. Scheduling Core
-- [ ] Phase 05. Baseline Algorithms
+- [x] Phase 05. Baseline Algorithms
 - [ ] Phase 06. Exact Optimization
 - [ ] Phase 07. Simulated Annealing
 - [ ] Phase 08. Genetic Algorithm
@@ -94,7 +94,7 @@ OR-Optima는 제한된 수술실, 의료진 및 의료 장비를 효율적으로
 
 Under Development
 
-Version: 0.4.0
+Version: 0.5.0
 
 ## Scheduling Core
 
@@ -109,3 +109,17 @@ Version: 0.4.0
 - Schedule performance metrics
 - Weighted objective evaluation
 - Problem-dependent unassigned surgery penalty
+
+## Baseline Scheduling Algorithms
+
+- First In First Out (FIFO)
+- Shortest Processing Time (SPT)
+- Emergency Priority Scheduling
+- Greedy Local Search
+- Adjacent Swap Neighborhood
+- Configurable Candidate Evaluation Budget
+- Common Scheduler Interface
+- Scheduler Factory
+- CSV Benchmark Export
+- High-Resolution Execution Time Measurement
+- Debug and Release Build Configuration

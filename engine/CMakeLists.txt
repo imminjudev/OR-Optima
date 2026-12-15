@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 project(
     OR_Optima
-    VERSION 0.4.0
+    VERSION 0.5.0
     LANGUAGES CXX
 )
 
@@ -23,6 +23,7 @@ add_library(oroptima_core STATIC
     src/scheduler/ConstraintValidator.cpp
     src/scheduler/ScheduleDecoder.cpp
     src/scheduler/ObjectiveEvaluator.cpp
+    src/scheduler/BaselineSchedulers.cpp
 )
 
 # Header Directory
@@ -53,40 +54,47 @@ else()
     )
 endif()
 
+# Common Application Registration Function
+function(add_oroptima_app target source)
+
+    add_executable(${target}
+        ${source}
+    )
+
+    target_link_libraries(${target} PRIVATE
+        oroptima_core
+    )
+
+endfunction()
+
 # Main Application
-add_executable(oroptima
+add_oroptima_app(
+    oroptima
     src/main.cpp
 )
 
-target_link_libraries(oroptima PRIVATE
-    oroptima_core
-)
-
-# Data Generator Application
-add_executable(oroptima_generate
+# Data Generator
+add_oroptima_app(
+    oroptima_generate
     src/generate_main.cpp
 )
 
-target_link_libraries(oroptima_generate PRIVATE
-    oroptima_core
-)
-
-# Schedule Decoder Application
-add_executable(oroptima_decode
+# Schedule Decoder
+add_oroptima_app(
+    oroptima_decode
     src/decode_main.cpp
 )
 
-target_link_libraries(oroptima_decode PRIVATE
-    oroptima_core
-)
-
-# Objective Evaluation Application
-add_executable(oroptima_evaluate
+# Objective Evaluator
+add_oroptima_app(
+    oroptima_evaluate
     src/evaluate_main.cpp
 )
 
-target_link_libraries(oroptima_evaluate PRIVATE
-    oroptima_core
+# Baseline Benchmark
+add_oroptima_app(
+    oroptima_benchmark
+    src/benchmark_main.cpp
 )
 
 # Testing
@@ -97,12 +105,9 @@ if(BUILD_TESTING)
     # Common Test Registration Function
     function(add_oroptima_test target source test_name)
 
-        add_executable(${target}
+        add_oroptima_app(
+            ${target}
             ${source}
-        )
-
-        target_link_libraries(${target} PRIVATE
-            oroptima_core
         )
 
         add_test(
@@ -152,6 +157,13 @@ if(BUILD_TESTING)
         objective_evaluator_test
         tests/ObjectiveEvaluatorTest.cpp
         ObjectiveEvaluatorTest
+    )
+
+    # Baseline Scheduler Test
+    add_oroptima_test(
+        baseline_scheduler_test
+        tests/BaselineSchedulerTest.cpp
+        BaselineSchedulerTest
     )
 
 endif()
