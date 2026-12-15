@@ -1,0 +1,3798 @@
+{
+    "problem": {
+        "equipment": [
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-1",
+                "type": "CArm"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-2",
+                "type": "CArm"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-3",
+                "type": "CArm"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-4",
+                "type": "CArm"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-5",
+                "type": "CArm"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-6",
+                "type": "CArm"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-7",
+                "type": "CArm"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-8",
+                "type": "CArm"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-9",
+                "type": "CArm"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-10",
+                "type": "CArm"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-11",
+                "type": "CArm"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-12",
+                "type": "CArm"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-13",
+                "type": "CArm"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-14",
+                "type": "CArm"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-15",
+                "type": "CArm"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-16",
+                "type": "Ultrasound"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-17",
+                "type": "Ultrasound"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-18",
+                "type": "Ultrasound"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-19",
+                "type": "Ultrasound"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-20",
+                "type": "Ultrasound"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-21",
+                "type": "Ultrasound"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-22",
+                "type": "Ultrasound"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-23",
+                "type": "Ultrasound"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-24",
+                "type": "Ultrasound"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-25",
+                "type": "Ultrasound"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-26",
+                "type": "Ultrasound"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-27",
+                "type": "Ultrasound"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-28",
+                "type": "Ultrasound"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-29",
+                "type": "Ultrasound"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-30",
+                "type": "Ultrasound"
+            }
+        ],
+        "horizonMinutes": 1440,
+        "id": "SYN-42-S100-R30-D60-N90-M15-E30",
+        "nurses": [
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-1",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-2",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-3",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-4",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-5",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-6",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-7",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-8",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-9",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-10",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-11",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-12",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-13",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-14",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-15",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-16",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-17",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-18",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-19",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-20",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-21",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-22",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-23",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-24",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-25",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-26",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-27",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-28",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-29",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-30",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-31",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-32",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-33",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-34",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-35",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-36",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-37",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-38",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-39",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-40",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-41",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-42",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-43",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-44",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-45",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-46",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-47",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-48",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-49",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-50",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-51",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-52",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-53",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-54",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-55",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-56",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-57",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-58",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-59",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-60",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-61",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-62",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-63",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-64",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-65",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-66",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-67",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-68",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-69",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-70",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-71",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-72",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-73",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-74",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-75",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-76",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-77",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-78",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-79",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-80",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-81",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-82",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-83",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-84",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-85",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-86",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-87",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-88",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-89",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-90",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            }
+        ],
+        "rooms": [
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope",
+                    "HeartLungMachine"
+                ],
+                "id": "OR-1",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope"
+                ],
+                "id": "OR-2",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope",
+                    "HeartLungMachine"
+                ],
+                "id": "OR-3",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope"
+                ],
+                "id": "OR-4",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope",
+                    "HeartLungMachine"
+                ],
+                "id": "OR-5",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope"
+                ],
+                "id": "OR-6",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope",
+                    "HeartLungMachine"
+                ],
+                "id": "OR-7",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope"
+                ],
+                "id": "OR-8",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope",
+                    "HeartLungMachine"
+                ],
+                "id": "OR-9",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope"
+                ],
+                "id": "OR-10",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope",
+                    "HeartLungMachine"
+                ],
+                "id": "OR-11",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope"
+                ],
+                "id": "OR-12",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope",
+                    "HeartLungMachine"
+                ],
+                "id": "OR-13",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope"
+                ],
+                "id": "OR-14",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope",
+                    "HeartLungMachine"
+                ],
+                "id": "OR-15",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope"
+                ],
+                "id": "OR-16",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope",
+                    "HeartLungMachine"
+                ],
+                "id": "OR-17",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope"
+                ],
+                "id": "OR-18",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope",
+                    "HeartLungMachine"
+                ],
+                "id": "OR-19",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope"
+                ],
+                "id": "OR-20",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope",
+                    "HeartLungMachine"
+                ],
+                "id": "OR-21",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope"
+                ],
+                "id": "OR-22",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope",
+                    "HeartLungMachine"
+                ],
+                "id": "OR-23",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope"
+                ],
+                "id": "OR-24",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope",
+                    "HeartLungMachine"
+                ],
+                "id": "OR-25",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope"
+                ],
+                "id": "OR-26",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope",
+                    "HeartLungMachine"
+                ],
+                "id": "OR-27",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope"
+                ],
+                "id": "OR-28",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope",
+                    "HeartLungMachine"
+                ],
+                "id": "OR-29",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope"
+                ],
+                "id": "OR-30",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            }
+        ],
+        "surgeons": [
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-1",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-2",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-3",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-4",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-5",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-6",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-7",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-8",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-9",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-10",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-11",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-12",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-13",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-14",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-15",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-16",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-17",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-18",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-19",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-20",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-21",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-22",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-23",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-24",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-25",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-26",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-27",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-28",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-29",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-30",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-31",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-32",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-33",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-34",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-35",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-36",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-37",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-38",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-39",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-40",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-41",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-42",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-43",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-44",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-45",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-46",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-47",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-48",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-49",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-50",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-51",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-52",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-53",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-54",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-55",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-56",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-57",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-58",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-59",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-60",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            }
+        ],
+        "surgeries": [
+            {
+                "estimatedDuration": 194,
+                "id": "S-1",
+                "name": "Cardiac Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 62,
+                "id": "S-2",
+                "name": "Gallbladder Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 149,
+                "id": "S-3",
+                "name": "Hip Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 118,
+                "id": "S-4",
+                "name": "Hip Surgery",
+                "priority": "Emergency",
+                "releaseTime": 502,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 145,
+                "id": "S-5",
+                "name": "Cardiac Procedure",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "Ultrasound"
+                ],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 140,
+                "id": "S-6",
+                "name": "Cardiac Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 63,
+                "id": "S-7",
+                "name": "Knee Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 117,
+                "id": "S-8",
+                "name": "Abdominal Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 177,
+                "id": "S-9",
+                "name": "Cardiac Procedure",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "Ultrasound"
+                ],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 139,
+                "id": "S-10",
+                "name": "Hip Surgery",
+                "priority": "Emergency",
+                "releaseTime": 665,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 45,
+                "id": "S-11",
+                "name": "Gallbladder Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 74,
+                "id": "S-12",
+                "name": "Abdominal Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 149,
+                "id": "S-13",
+                "name": "Cardiac Surgery",
+                "priority": "Emergency",
+                "releaseTime": 691,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 134,
+                "id": "S-14",
+                "name": "Cardiac Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 120,
+                "id": "S-15",
+                "name": "Hip Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 124,
+                "id": "S-16",
+                "name": "Cardiac Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 86,
+                "id": "S-17",
+                "name": "Gallbladder Surgery",
+                "priority": "Emergency",
+                "releaseTime": 668,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 53,
+                "id": "S-18",
+                "name": "Gallbladder Surgery",
+                "priority": "Emergency",
+                "releaseTime": 798,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 157,
+                "id": "S-19",
+                "name": "Cardiac Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 91,
+                "id": "S-20",
+                "name": "Knee Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 70,
+                "id": "S-21",
+                "name": "Gallbladder Surgery",
+                "priority": "Emergency",
+                "releaseTime": 753,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 46,
+                "id": "S-22",
+                "name": "Gallbladder Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 166,
+                "id": "S-23",
+                "name": "Cardiac Procedure",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "Ultrasound"
+                ],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 174,
+                "id": "S-24",
+                "name": "Cardiac Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 125,
+                "id": "S-25",
+                "name": "Cardiac Procedure",
+                "priority": "Emergency",
+                "releaseTime": 910,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "Ultrasound"
+                ],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 144,
+                "id": "S-26",
+                "name": "Cardiac Procedure",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "Ultrasound"
+                ],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 231,
+                "id": "S-27",
+                "name": "Cardiac Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 49,
+                "id": "S-28",
+                "name": "Gallbladder Surgery",
+                "priority": "Emergency",
+                "releaseTime": 754,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 68,
+                "id": "S-29",
+                "name": "Gallbladder Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 118,
+                "id": "S-30",
+                "name": "Abdominal Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 83,
+                "id": "S-31",
+                "name": "Gallbladder Surgery",
+                "priority": "Emergency",
+                "releaseTime": 666,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 152,
+                "id": "S-32",
+                "name": "Cardiac Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 140,
+                "id": "S-33",
+                "name": "Hip Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 111,
+                "id": "S-34",
+                "name": "Hip Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 115,
+                "id": "S-35",
+                "name": "Cardiac Procedure",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "Ultrasound"
+                ],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 123,
+                "id": "S-36",
+                "name": "Hip Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 51,
+                "id": "S-37",
+                "name": "Gallbladder Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 81,
+                "id": "S-38",
+                "name": "Gallbladder Surgery",
+                "priority": "Emergency",
+                "releaseTime": 559,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 60,
+                "id": "S-39",
+                "name": "Abdominal Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 128,
+                "id": "S-40",
+                "name": "Cardiac Procedure",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "Ultrasound"
+                ],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 167,
+                "id": "S-41",
+                "name": "Cardiac Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 58,
+                "id": "S-42",
+                "name": "Gallbladder Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 60,
+                "id": "S-43",
+                "name": "Abdominal Surgery",
+                "priority": "Emergency",
+                "releaseTime": 872,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 77,
+                "id": "S-44",
+                "name": "Gallbladder Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 208,
+                "id": "S-45",
+                "name": "Cardiac Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 213,
+                "id": "S-46",
+                "name": "Cardiac Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 94,
+                "id": "S-47",
+                "name": "Hip Surgery",
+                "priority": "Emergency",
+                "releaseTime": 925,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 99,
+                "id": "S-48",
+                "name": "Knee Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 115,
+                "id": "S-49",
+                "name": "Abdominal Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 167,
+                "id": "S-50",
+                "name": "Cardiac Procedure",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "Ultrasound"
+                ],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 117,
+                "id": "S-51",
+                "name": "Hip Surgery",
+                "priority": "Emergency",
+                "releaseTime": 639,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 63,
+                "id": "S-52",
+                "name": "Abdominal Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 78,
+                "id": "S-53",
+                "name": "Knee Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 159,
+                "id": "S-54",
+                "name": "Cardiac Surgery",
+                "priority": "Emergency",
+                "releaseTime": 800,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 191,
+                "id": "S-55",
+                "name": "Cardiac Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 106,
+                "id": "S-56",
+                "name": "Hip Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 141,
+                "id": "S-57",
+                "name": "Cardiac Procedure",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "Ultrasound"
+                ],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 83,
+                "id": "S-58",
+                "name": "Knee Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 119,
+                "id": "S-59",
+                "name": "Abdominal Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 222,
+                "id": "S-60",
+                "name": "Cardiac Surgery",
+                "priority": "Emergency",
+                "releaseTime": 845,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 187,
+                "id": "S-61",
+                "name": "Cardiac Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 80,
+                "id": "S-62",
+                "name": "Gallbladder Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 67,
+                "id": "S-63",
+                "name": "Gallbladder Surgery",
+                "priority": "Emergency",
+                "releaseTime": 499,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 133,
+                "id": "S-64",
+                "name": "Hip Surgery",
+                "priority": "Emergency",
+                "releaseTime": 685,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 61,
+                "id": "S-65",
+                "name": "Abdominal Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 66,
+                "id": "S-66",
+                "name": "Knee Surgery",
+                "priority": "Emergency",
+                "releaseTime": 577,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 114,
+                "id": "S-67",
+                "name": "Abdominal Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 118,
+                "id": "S-68",
+                "name": "Hip Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 70,
+                "id": "S-69",
+                "name": "Gallbladder Surgery",
+                "priority": "Emergency",
+                "releaseTime": 724,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 229,
+                "id": "S-70",
+                "name": "Cardiac Surgery",
+                "priority": "Emergency",
+                "releaseTime": 547,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 72,
+                "id": "S-71",
+                "name": "Gallbladder Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 92,
+                "id": "S-72",
+                "name": "Knee Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 144,
+                "id": "S-73",
+                "name": "Cardiac Surgery",
+                "priority": "Emergency",
+                "releaseTime": 590,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 97,
+                "id": "S-74",
+                "name": "Cardiac Procedure",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "Ultrasound"
+                ],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 107,
+                "id": "S-75",
+                "name": "Hip Surgery",
+                "priority": "Emergency",
+                "releaseTime": 814,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 113,
+                "id": "S-76",
+                "name": "Abdominal Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 146,
+                "id": "S-77",
+                "name": "Cardiac Procedure",
+                "priority": "Emergency",
+                "releaseTime": 868,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "Ultrasound"
+                ],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 74,
+                "id": "S-78",
+                "name": "Gallbladder Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 113,
+                "id": "S-79",
+                "name": "Abdominal Surgery",
+                "priority": "Emergency",
+                "releaseTime": 699,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 146,
+                "id": "S-80",
+                "name": "Cardiac Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 64,
+                "id": "S-81",
+                "name": "Gallbladder Surgery",
+                "priority": "Emergency",
+                "releaseTime": 909,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 139,
+                "id": "S-82",
+                "name": "Cardiac Procedure",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "Ultrasound"
+                ],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 82,
+                "id": "S-83",
+                "name": "Gallbladder Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 114,
+                "id": "S-84",
+                "name": "Abdominal Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 79,
+                "id": "S-85",
+                "name": "Knee Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 100,
+                "id": "S-86",
+                "name": "Cardiac Procedure",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "Ultrasound"
+                ],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 55,
+                "id": "S-87",
+                "name": "Gallbladder Surgery",
+                "priority": "Emergency",
+                "releaseTime": 791,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 60,
+                "id": "S-88",
+                "name": "Knee Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 162,
+                "id": "S-89",
+                "name": "Cardiac Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 117,
+                "id": "S-90",
+                "name": "Cardiac Procedure",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "Ultrasound"
+                ],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 70,
+                "id": "S-91",
+                "name": "Abdominal Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 122,
+                "id": "S-92",
+                "name": "Hip Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 89,
+                "id": "S-93",
+                "name": "Knee Surgery",
+                "priority": "Emergency",
+                "releaseTime": 586,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 134,
+                "id": "S-94",
+                "name": "Cardiac Surgery",
+                "priority": "Emergency",
+                "releaseTime": 609,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 74,
+                "id": "S-95",
+                "name": "Knee Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 105,
+                "id": "S-96",
+                "name": "Cardiac Procedure",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "Ultrasound"
+                ],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 55,
+                "id": "S-97",
+                "name": "Gallbladder Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "estimatedDuration": 124,
+                "id": "S-98",
+                "name": "Hip Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 168,
+                "id": "S-99",
+                "name": "Cardiac Surgery",
+                "priority": "Emergency",
+                "releaseTime": 654,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 119,
+                "id": "S-100",
+                "name": "Abdominal Surgery",
+                "priority": "Emergency",
+                "releaseTime": 602,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            }
+        ],
+        "weights": {
+            "electiveWaiting": 2.0,
+            "emergencyWaiting": 10.0,
+            "idle": 1.0,
+            "overtime": 3.0
+        }
+    },
+    "schemaVersion": 1
+}

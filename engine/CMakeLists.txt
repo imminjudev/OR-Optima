@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 project(
     OR_Optima
-    VERSION 0.2.0
+    VERSION 0.3.0
     LANGUAGES CXX
 )
 
@@ -11,14 +11,24 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# External Library
+find_package(nlohmann_json 3.9 REQUIRED)
+
 # Core Engine Library
 add_library(oroptima_core STATIC
     src/Engine.cpp
+    src/generator/SyntheticDataGenerator.cpp
+    src/io/ProblemJson.cpp
 )
 
 # Header Directory
 target_include_directories(oroptima_core PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+# External Library Linking
+target_link_libraries(oroptima_core PRIVATE
+    nlohmann_json::nlohmann_json
 )
 
 # Version Information
@@ -45,6 +55,15 @@ add_executable(oroptima
 )
 
 target_link_libraries(oroptima PRIVATE
+    oroptima_core
+)
+
+# Data Generator Application
+add_executable(oroptima_generate
+    src/generate_main.cpp
+)
+
+target_link_libraries(oroptima_generate PRIVATE
     oroptima_core
 )
 
@@ -79,6 +98,20 @@ if(BUILD_TESTING)
     add_test(
         NAME ProblemModelTest
         COMMAND model_test
+    )
+
+    # Data Generator Test
+    add_executable(data_generator_test
+        tests/DataGeneratorTest.cpp
+    )
+
+    target_link_libraries(data_generator_test PRIVATE
+        oroptima_core
+    )
+
+    add_test(
+        NAME DataGeneratorTest
+        COMMAND data_generator_test
     )
 
 endif()

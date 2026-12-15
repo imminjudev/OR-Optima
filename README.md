@@ -75,7 +75,7 @@ OR-Optima는 제한된 수술실, 의료진 및 의료 장비를 효율적으로
 
 - [x] Phase 01. Project Initialization
 - [x] Phase 02. Problem Modeling
-- [ ] Phase 03. Data Generation
+- [x] Phase 03. Data Generation
 - [ ] Phase 04. Scheduling Core
 - [ ] Phase 05. Baseline Algorithms
 - [ ] Phase 06. Exact Optimization
@@ -94,4 +94,4 @@ OR-Optima는 제한된 수술실, 의료진 및 의료 장비를 효율적으로
 
 Under Development
 
-Version: 0.2.0
+Version: 0.3.0
