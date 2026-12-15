@@ -21,6 +21,7 @@ add_library(oroptima_core STATIC
     src/io/ProblemJson.cpp
     src/scheduler/ResourceCalendar.cpp
     src/scheduler/ConstraintValidator.cpp
+    src/scheduler/ScheduleDecoder.cpp
 )
 
 # Header Directory
@@ -69,65 +70,71 @@ target_link_libraries(oroptima_generate PRIVATE
     oroptima_core
 )
 
+# Schedule Decoder Application
+add_executable(oroptima_decode
+    src/decode_main.cpp
+)
+
+target_link_libraries(oroptima_decode PRIVATE
+    oroptima_core
+)
+
 # Testing
 include(CTest)
 
 if(BUILD_TESTING)
 
+    # Common Test Registration Function
+    function(add_oroptima_test target source test_name)
+
+        add_executable(${target}
+            ${source}
+        )
+
+        target_link_libraries(${target} PRIVATE
+            oroptima_core
+        )
+
+        add_test(
+            NAME ${test_name}
+            COMMAND ${target}
+        )
+
+    endfunction()
+
     # Engine Test
-    add_executable(engine_test
+    add_oroptima_test(
+        engine_test
         tests/EngineTest.cpp
+        EngineInitializationTest
     )
 
-    target_link_libraries(engine_test PRIVATE
-        oroptima_core
-    )
-
-    add_test(
-        NAME EngineInitializationTest
-        COMMAND engine_test
-    )
-
-    # Model Test
-    add_executable(model_test
+    # Problem Model Test
+    add_oroptima_test(
+        model_test
         tests/ModelTest.cpp
-    )
-
-    target_link_libraries(model_test PRIVATE
-        oroptima_core
-    )
-
-    add_test(
-        NAME ProblemModelTest
-        COMMAND model_test
+        ProblemModelTest
     )
 
     # Data Generator Test
-    add_executable(data_generator_test
+    add_oroptima_test(
+        data_generator_test
         tests/DataGeneratorTest.cpp
-    )
-
-    target_link_libraries(data_generator_test PRIVATE
-        oroptima_core
-    )
-
-    add_test(
-        NAME DataGeneratorTest
-        COMMAND data_generator_test
+        DataGeneratorTest
     )
 
     # Scheduling Core Test
-    add_executable(scheduling_core_test
+    add_oroptima_test(
+        scheduling_core_test
         tests/SchedulingCoreTest.cpp
+        SchedulingCoreTest
     )
 
-    target_link_libraries(scheduling_core_test PRIVATE
-        oroptima_core
-    )
-
-    add_test(
-        NAME SchedulingCoreTest
-        COMMAND scheduling_core_test
+    # Schedule Decoder Test
+    add_oroptima_test(
+        schedule_decoder_test
+        tests/ScheduleDecoderTest.cpp
+        ScheduleDecoderTest
     )
 
 endif()
