@@ -76,7 +76,7 @@ OR-Optima는 제한된 수술실, 의료진 및 의료 장비를 효율적으로
 - [x] Phase 01. Project Initialization
 - [x] Phase 02. Problem Modeling
 - [x] Phase 03. Data Generation
-- [ ] Phase 04. Scheduling Core
+- [x] Phase 04. Scheduling Core
 - [ ] Phase 05. Baseline Algorithms
 - [ ] Phase 06. Exact Optimization
 - [ ] Phase 07. Simulated Annealing
@@ -94,4 +94,18 @@ OR-Optima는 제한된 수술실, 의료진 및 의료 장비를 효율적으로
 
 Under Development
 
-Version: 0.3.0
+Version: 0.4.0
+
+## Scheduling Core
+
+- Resource calendar management
+- Interval overlap detection
+- Medical resource constraint validation
+- Continuous work limit validation
+- Serial schedule generation
+- Earliest feasible start search
+- Fixed operating room assignment
+- Partial schedule handling
+- Schedule performance metrics
+- Weighted objective evaluation
+- Problem-dependent unassigned surgery penalty

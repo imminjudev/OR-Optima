@@ -22,6 +22,7 @@ add_library(oroptima_core STATIC
     src/scheduler/ResourceCalendar.cpp
     src/scheduler/ConstraintValidator.cpp
     src/scheduler/ScheduleDecoder.cpp
+    src/scheduler/ObjectiveEvaluator.cpp
 )
 
 # Header Directory
@@ -76,6 +77,15 @@ add_executable(oroptima_decode
 )
 
 target_link_libraries(oroptima_decode PRIVATE
+    oroptima_core
+)
+
+# Objective Evaluation Application
+add_executable(oroptima_evaluate
+    src/evaluate_main.cpp
+)
+
+target_link_libraries(oroptima_evaluate PRIVATE
     oroptima_core
 )
 
@@ -135,6 +145,13 @@ if(BUILD_TESTING)
         schedule_decoder_test
         tests/ScheduleDecoderTest.cpp
         ScheduleDecoderTest
+    )
+
+    # Objective Evaluator Test
+    add_oroptima_test(
+        objective_evaluator_test
+        tests/ObjectiveEvaluatorTest.cpp
+        ObjectiveEvaluatorTest
     )
 
 endif()
