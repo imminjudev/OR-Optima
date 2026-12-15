@@ -79,7 +79,7 @@ OR-Optima는 제한된 수술실, 의료진 및 의료 장비를 효율적으로
 - [x] Phase 04. Scheduling Core
 - [x] Phase 05. Baseline Algorithms
 - [x] Phase 06. Exact Optimization
-- [ ] Phase 07. Simulated Annealing
+- [x] Phase 07. Simulated Annealing
 - [ ] Phase 08. Genetic Algorithm
 - [ ] Phase 09. Backend Development
 - [ ] Phase 10. Frontend Development
@@ -94,7 +94,7 @@ OR-Optima는 제한된 수술실, 의료진 및 의료 장비를 효율적으로
 
 Under Development
 
-Version: 0.6.0
+Version: 0.7.0
 
 ## Scheduling Core
 
@@ -137,3 +137,17 @@ Version: 0.6.0
 - Automated Exact Solver Benchmark
 - Dataset SHA-256 Fingerprinting
 - CSV Research Result Export
+
+## Simulated Annealing
+
+- Priority-based Initial Solution
+- Swap Neighborhood Operator
+- Insert Neighborhood Operator
+- Reverse Neighborhood Operator
+- Metropolis Acceptance Criterion
+- Geometric Cooling Schedule
+- Configurable Evaluation Budget
+- Best Solution Tracking
+- Deterministic Random Seed
+- Convergence Trace Export
+- Parameter Sensitivity Experiments

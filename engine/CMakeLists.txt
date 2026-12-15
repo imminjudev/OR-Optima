@@ -2,16 +2,14 @@ cmake_minimum_required(VERSION 3.16)
 
 project(
     OR_Optima
-    VERSION 0.6.0
+    VERSION 0.7.0
     LANGUAGES CXX
 )
 
-# C++ Standard
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# External Library
 find_package(nlohmann_json 3.9 REQUIRED)
 
 # Core Engine Library
@@ -25,24 +23,21 @@ add_library(oroptima_core STATIC
     src/scheduler/ObjectiveEvaluator.cpp
     src/scheduler/BaselineSchedulers.cpp
     src/scheduler/ExactSolutionValidator.cpp
+    src/scheduler/SimulatedAnnealingScheduler.cpp
 )
 
-# Header Directory
 target_include_directories(oroptima_core PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-# External Library Linking
 target_link_libraries(oroptima_core PRIVATE
     nlohmann_json::nlohmann_json
 )
 
-# Version Information
 target_compile_definitions(oroptima_core PRIVATE
     OROPTIMA_VERSION="${PROJECT_VERSION}"
 )
 
-# Compiler Warnings
 if(MSVC)
     target_compile_options(oroptima_core PRIVATE
         /W4
@@ -55,7 +50,7 @@ else()
     )
 endif()
 
-# Common Application Registration Function
+# Common Application Registration
 function(add_oroptima_app target source)
 
     add_executable(${target}
@@ -68,37 +63,32 @@ function(add_oroptima_app target source)
 
 endfunction()
 
-# Main Application
+# Applications
 add_oroptima_app(
     oroptima
     src/main.cpp
 )
 
-# Data Generator
 add_oroptima_app(
     oroptima_generate
     src/generate_main.cpp
 )
 
-# Schedule Decoder
 add_oroptima_app(
     oroptima_decode
     src/decode_main.cpp
 )
 
-# Objective Evaluator
 add_oroptima_app(
     oroptima_evaluate
     src/evaluate_main.cpp
 )
 
-# Baseline Benchmark
 add_oroptima_app(
     oroptima_benchmark
     src/benchmark_main.cpp
 )
 
-# Exact Solution Verification
 add_oroptima_app(
     oroptima_verify_exact
     src/verify_exact_main.cpp
@@ -107,6 +97,12 @@ add_oroptima_app(
 target_link_libraries(
     oroptima_verify_exact PRIVATE
     nlohmann_json::nlohmann_json
+)
+
+# Simulated Annealing
+add_oroptima_app(
+    oroptima_sa
+    src/sa_main.cpp
 )
 
 # Testing
@@ -128,56 +124,48 @@ if(BUILD_TESTING)
 
     endfunction()
 
-    # Engine Test
     add_oroptima_test(
         engine_test
         tests/EngineTest.cpp
         EngineInitializationTest
     )
 
-    # Problem Model Test
     add_oroptima_test(
         model_test
         tests/ModelTest.cpp
         ProblemModelTest
     )
 
-    # Data Generator Test
     add_oroptima_test(
         data_generator_test
         tests/DataGeneratorTest.cpp
         DataGeneratorTest
     )
 
-    # Scheduling Core Test
     add_oroptima_test(
         scheduling_core_test
         tests/SchedulingCoreTest.cpp
         SchedulingCoreTest
     )
 
-    # Schedule Decoder Test
     add_oroptima_test(
         schedule_decoder_test
         tests/ScheduleDecoderTest.cpp
         ScheduleDecoderTest
     )
 
-    # Objective Evaluator Test
     add_oroptima_test(
         objective_evaluator_test
         tests/ObjectiveEvaluatorTest.cpp
         ObjectiveEvaluatorTest
     )
 
-    # Baseline Scheduler Test
     add_oroptima_test(
         baseline_scheduler_test
         tests/BaselineSchedulerTest.cpp
         BaselineSchedulerTest
     )
 
-    # Exact Solution Validator Test
     add_oroptima_test(
         exact_solution_validator_test
         tests/ExactSolutionValidatorTest.cpp
@@ -187,6 +175,12 @@ if(BUILD_TESTING)
     target_link_libraries(
         exact_solution_validator_test PRIVATE
         nlohmann_json::nlohmann_json
+    )
+
+    add_oroptima_test(
+        simulated_annealing_test
+        tests/SimulatedAnnealingTest.cpp
+        SimulatedAnnealingTest
     )
 
 endif()
