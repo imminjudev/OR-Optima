@@ -1,0 +1,240 @@
+{
+    "problem": {
+        "equipment": [
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-1",
+                "type": "CArm"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "EQ-2",
+                "type": "Ultrasound"
+            }
+        ],
+        "horizonMinutes": 1440,
+        "id": "SYN-42-S5-R2-D3-N6-M1-E20",
+        "nurses": [
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-1",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-2",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-3",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-4",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-5",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "NR-6",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960
+            }
+        ],
+        "rooms": [
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope",
+                    "HeartLungMachine"
+                ],
+                "id": "OR-1",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "fixedEquipment": [
+                    "Laparoscope"
+                ],
+                "id": "OR-2",
+                "regularEnd": 960,
+                "turnoverMinutes": 30
+            }
+        ],
+        "surgeons": [
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-1",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "GeneralSurgery"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-2",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "Orthopedics"
+            },
+            {
+                "availability": {
+                    "end": 1080,
+                    "start": 480
+                },
+                "id": "DR-3",
+                "limits": {
+                    "maxContinuousMinutes": 240,
+                    "minBreakMinutes": 30
+                },
+                "regularEnd": 960,
+                "specialty": "CardiacSurgery"
+            }
+        ],
+        "surgeries": [
+            {
+                "estimatedDuration": 106,
+                "id": "S-1",
+                "name": "Cardiac Procedure",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "Ultrasound"
+                ],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 214,
+                "id": "S-2",
+                "name": "Cardiac Surgery",
+                "priority": "Emergency",
+                "releaseTime": 767,
+                "requiredFixedEquipment": [
+                    "HeartLungMachine"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 3,
+                "specialty": "CardiacSurgery"
+            },
+            {
+                "estimatedDuration": 99,
+                "id": "S-3",
+                "name": "Hip Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 69,
+                "id": "S-4",
+                "name": "Knee Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [],
+                "requiredMobileEquipment": [
+                    "CArm"
+                ],
+                "requiredNurses": 2,
+                "specialty": "Orthopedics"
+            },
+            {
+                "estimatedDuration": 63,
+                "id": "S-5",
+                "name": "Abdominal Surgery",
+                "priority": "Elective",
+                "releaseTime": 480,
+                "requiredFixedEquipment": [
+                    "Laparoscope"
+                ],
+                "requiredMobileEquipment": [],
+                "requiredNurses": 2,
+                "specialty": "GeneralSurgery"
+            }
+        ],
+        "weights": {
+            "electiveWaiting": 2.0,
+            "emergencyWaiting": 10.0,
+            "idle": 1.0,
+            "overtime": 3.0
+        }
+    },
+    "schemaVersion": 1
+}
