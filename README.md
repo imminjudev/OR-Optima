@@ -78,7 +78,7 @@ OR-Optima는 제한된 수술실, 의료진 및 의료 장비를 효율적으로
 - [x] Phase 03. Data Generation
 - [x] Phase 04. Scheduling Core
 - [x] Phase 05. Baseline Algorithms
-- [ ] Phase 06. Exact Optimization
+- [x] Phase 06. Exact Optimization
 - [ ] Phase 07. Simulated Annealing
 - [ ] Phase 08. Genetic Algorithm
 - [ ] Phase 09. Backend Development
@@ -94,7 +94,7 @@ OR-Optima는 제한된 수술실, 의료진 및 의료 장비를 효율적으로
 
 Under Development
 
-Version: 0.5.0
+Version: 0.6.0
 
 ## Scheduling Core
 
@@ -123,3 +123,17 @@ Version: 0.5.0
 - CSV Benchmark Export
 - High-Resolution Execution Time Measurement
 - Debug and Release Build Configuration
+
+## Exact Optimization
+
+- Google OR-Tools CP-SAT
+- Optional Interval Scheduling
+- Medical Resource Constraints
+- Circuit-Based Continuous Work Constraints
+- Weighted Objective Optimization
+- Best Objective Bound
+- Cross-Language Solution Verification
+- Optimality Gap Analysis
+- Automated Exact Solver Benchmark
+- Dataset SHA-256 Fingerprinting
+- CSV Research Result Export

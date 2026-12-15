@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 project(
     OR_Optima
-    VERSION 0.5.0
+    VERSION 0.6.0
     LANGUAGES CXX
 )
 
@@ -24,6 +24,7 @@ add_library(oroptima_core STATIC
     src/scheduler/ScheduleDecoder.cpp
     src/scheduler/ObjectiveEvaluator.cpp
     src/scheduler/BaselineSchedulers.cpp
+    src/scheduler/ExactSolutionValidator.cpp
 )
 
 # Header Directory
@@ -97,12 +98,22 @@ add_oroptima_app(
     src/benchmark_main.cpp
 )
 
+# Exact Solution Verification
+add_oroptima_app(
+    oroptima_verify_exact
+    src/verify_exact_main.cpp
+)
+
+target_link_libraries(
+    oroptima_verify_exact PRIVATE
+    nlohmann_json::nlohmann_json
+)
+
 # Testing
 include(CTest)
 
 if(BUILD_TESTING)
 
-    # Common Test Registration Function
     function(add_oroptima_test target source test_name)
 
         add_oroptima_app(
@@ -164,6 +175,18 @@ if(BUILD_TESTING)
         baseline_scheduler_test
         tests/BaselineSchedulerTest.cpp
         BaselineSchedulerTest
+    )
+
+    # Exact Solution Validator Test
+    add_oroptima_test(
+        exact_solution_validator_test
+        tests/ExactSolutionValidatorTest.cpp
+        ExactSolutionValidatorTest
+    )
+
+    target_link_libraries(
+        exact_solution_validator_test PRIVATE
+        nlohmann_json::nlohmann_json
     )
 
 endif()
