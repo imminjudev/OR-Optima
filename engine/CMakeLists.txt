@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 project(
     OR_Optima
-    VERSION 0.3.0
+    VERSION 0.4.0
     LANGUAGES CXX
 )
 
@@ -19,6 +19,8 @@ add_library(oroptima_core STATIC
     src/Engine.cpp
     src/generator/SyntheticDataGenerator.cpp
     src/io/ProblemJson.cpp
+    src/scheduler/ResourceCalendar.cpp
+    src/scheduler/ConstraintValidator.cpp
 )
 
 # Header Directory
@@ -72,7 +74,7 @@ include(CTest)
 
 if(BUILD_TESTING)
 
-    # Engine Initialization Test
+    # Engine Test
     add_executable(engine_test
         tests/EngineTest.cpp
     )
@@ -86,7 +88,7 @@ if(BUILD_TESTING)
         COMMAND engine_test
     )
 
-    # Problem Model Test
+    # Model Test
     add_executable(model_test
         tests/ModelTest.cpp
     )
@@ -112,6 +114,20 @@ if(BUILD_TESTING)
     add_test(
         NAME DataGeneratorTest
         COMMAND data_generator_test
+    )
+
+    # Scheduling Core Test
+    add_executable(scheduling_core_test
+        tests/SchedulingCoreTest.cpp
+    )
+
+    target_link_libraries(scheduling_core_test PRIVATE
+        oroptima_core
+    )
+
+    add_test(
+        NAME SchedulingCoreTest
+        COMMAND scheduling_core_test
     )
 
 endif()
