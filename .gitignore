@@ -1,0 +1,53 @@
+# C++ Build
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+
+# Compiled Files
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+*.out
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Java / Spring Boot
+target/
+.gradle/
+*.class
+
+# Frontend
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+.vs/
+
+# Environment Variables
+.env
+.env.*
+
+# Experiment Outputs
+/data/results/*
+!/data/results/.gitkeep
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
