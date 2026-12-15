@@ -2,14 +2,16 @@ cmake_minimum_required(VERSION 3.16)
 
 project(
     OR_Optima
-    VERSION 0.7.0
+    VERSION 0.8.0
     LANGUAGES CXX
 )
 
+# C++ Standard
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# External Library
 find_package(nlohmann_json 3.9 REQUIRED)
 
 # Core Engine Library
@@ -24,6 +26,7 @@ add_library(oroptima_core STATIC
     src/scheduler/BaselineSchedulers.cpp
     src/scheduler/ExactSolutionValidator.cpp
     src/scheduler/SimulatedAnnealingScheduler.cpp
+    src/scheduler/GeneticAlgorithmScheduler.cpp
 )
 
 target_include_directories(oroptima_core PUBLIC
@@ -39,15 +42,19 @@ target_compile_definitions(oroptima_core PRIVATE
 )
 
 if(MSVC)
+
     target_compile_options(oroptima_core PRIVATE
         /W4
     )
+
 else()
+
     target_compile_options(oroptima_core PRIVATE
         -Wall
         -Wextra
         -Wpedantic
     )
+
 endif()
 
 # Common Application Registration
@@ -103,6 +110,12 @@ target_link_libraries(
 add_oroptima_app(
     oroptima_sa
     src/sa_main.cpp
+)
+
+# Genetic Algorithm
+add_oroptima_app(
+    oroptima_ga
+    src/ga_main.cpp
 )
 
 # Testing
@@ -181,6 +194,13 @@ if(BUILD_TESTING)
         simulated_annealing_test
         tests/SimulatedAnnealingTest.cpp
         SimulatedAnnealingTest
+    )
+
+    # Genetic Algorithm Test
+    add_oroptima_test(
+        genetic_algorithm_test
+        tests/GeneticAlgorithmTest.cpp
+        GeneticAlgorithmTest
     )
 
 endif()

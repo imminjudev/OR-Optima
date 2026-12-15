@@ -80,7 +80,7 @@ OR-Optima는 제한된 수술실, 의료진 및 의료 장비를 효율적으로
 - [x] Phase 05. Baseline Algorithms
 - [x] Phase 06. Exact Optimization
 - [x] Phase 07. Simulated Annealing
-- [ ] Phase 08. Genetic Algorithm
+- [x] Phase 08. Genetic Algorithm
 - [ ] Phase 09. Backend Development
 - [ ] Phase 10. Frontend Development
 - [ ] Phase 11. Dynamic Rescheduling
@@ -94,7 +94,7 @@ OR-Optima는 제한된 수술실, 의료진 및 의료 장비를 효율적으로
 
 Under Development
 
-Version: 0.7.0
+Version: 0.8.0
 
 ## Scheduling Core
 
@@ -151,3 +151,19 @@ Version: 0.7.0
 - Deterministic Random Seed
 - Convergence Trace Export
 - Parameter Sensitivity Experiments
+
+## Genetic Algorithm
+
+- Permutation-based Chromosome
+- Operating Room Assignment Genes
+- Population Initialization
+- Tournament Selection
+- Order Crossover (OX)
+- Room Gene Crossover
+- Swap, Insert and Reverse Mutation
+- Elitism
+- Hybrid Genetic Algorithm with Local Search
+- Configurable Evaluation Budget
+- Convergence Trace Export
+- Integrated Optimization Benchmark
+- GA and Local Search Ablation Study
