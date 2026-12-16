@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>OR-Optima | Dashboard</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/dashboard.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">OR</span>
+            <div>
+                <strong>OR-Optima</strong>
+                <small>Operating Room Optimization</small>
+            </div>
+        </a>
+
+        <nav class="navigation">
+            <span class="nav-label">WORKSPACE</span>
+
+            <a href="#overview" class="active">
+                Dashboard
+            </a>
+
+            <a href="#experiments">
+                Experiments
+            </a>
+
+            <a href="#algorithms">
+                Algorithms
+            </a>
+
+            <a href="#system">
+                System Status
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>Research Edition</span>
+            <small id="app-version">—</small>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="breadcrumb">
+                OR-Optima <span>/</span> Dashboard
+            </div>
+
+            <span id="server-status" class="badge neutral">
+                연결 확인 중
+            </span>
+        </header>
+
+        <div class="content">
+
+            <section id="overview">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p>수술실 최적화 시스템 및 실험 현황</p>
+                    </div>
+
+                    <button id="refresh-button"
+                            class="button"
+                            type="button">
+                        새로고침
+                    </button>
+                </div>
+
+                <p id="last-updated"
+                   class="last-updated"
+                   role="status">
+                    데이터를 불러오는 중입니다.
+                </p>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <span>전체 실험</span>
+                        <strong id="total-experiments">—</strong>
+                        <small>Total experiments</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>완료된 실험</span>
+                        <strong id="completed-experiments">—</strong>
+                        <small>Completed jobs</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>저장된 데이터셋</span>
+                        <strong id="total-datasets">—</strong>
+                        <small>Dataset snapshots</small>
+                    </article>
+
+                    <article class="stat-card accent">
+                        <span>실행 가능 알고리즘</span>
+                        <strong id="available-algorithms">—</strong>
+                        <small>Available solvers</small>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section id="experiments" class="panel">
+
+                <div class="panel-header">
+                    <h2>최근 실험</h2>
+                    <span class="muted">최근 5건</span>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Problem</th>
+                                <th>Algorithm</th>
+                                <th>Status</th>
+                                <th>Objective</th>
+                                <th>Runtime</th>
+                                <th>Created At</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="experiment-table">
+                            <tr>
+                                <td colspan="7" class="empty">
+                                    불러오는 중...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <div class="bottom-grid">
+
+                <section id="algorithms" class="panel">
+
+                    <div class="panel-header">
+                        <h2>최적화 알고리즘</h2>
+                    </div>
+
+                    <div id="algorithm-list"
+                         class="algorithm-list">
+                        불러오는 중...
+                    </div>
+
+                </section>
+
+                <section id="system" class="panel">
+
+                    <div class="panel-header">
+                        <h2>시스템 상태</h2>
+                    </div>
+
+                    <div class="system-list">
+
+                        <div class="system-row">
+                            <div>
+                                <strong>Backend</strong>
+                                <small>Spring Boot</small>
+                            </div>
+
+                            <span id="backend-status"
+                                  class="badge neutral">—</span>
+                        </div>
+
+                        <div class="system-row">
+                            <div>
+                                <strong>Database</strong>
+                                <small>MySQL</small>
+                            </div>
+
+                            <span id="database-status"
+                                  class="badge neutral">—</span>
+                        </div>
+
+                        <div class="system-row">
+                            <div>
+                                <strong>Optimization Engine</strong>
+                                <small>C++ / Python</small>
+                            </div>
+
+                            <span id="engine-status"
+                                  class="badge neutral">—</span>
+                        </div>
+
+                    </div>
+
+                    <div class="research-note">
+                        합성 데이터를 기반으로 하는
+                        수술실 스케줄링 연구 시스템입니다.
+                        실제 임상 운영에는 사용하지 않습니다.
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="footer">
+                OR-Optima · Operating Room Scheduling Research
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
