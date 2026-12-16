@@ -3,10 +3,9 @@ package com.oroptima.backend;
 import org.junit.jupiter.api.Test;
 
 import org.springframework.beans.factory.annotation.Autowired;
-
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.hamcrest.Matchers.hasSize;
@@ -19,6 +18,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@ActiveProfiles("test")
 class SystemControllerTest {
 
     @Autowired
@@ -29,7 +29,7 @@ class SystemControllerTest {
     void contextLoads() {
     }
 
-    // Test 02: 서버 상태 API
+    // Test 02: 서버 및 데이터베이스 상태 확인
     @Test
     void healthEndpoint() throws Exception {
 
@@ -61,11 +61,11 @@ class SystemControllerTest {
 
                 .andExpect(
                         jsonPath("$.databaseIntegrated")
-                                .value(false)
+                                .value(true)
                 );
     }
 
-    // Test 03: 알고리즘 목록 API
+    // Test 03: 알고리즘 목록 조회
     @Test
     void algorithmsEndpoint() throws Exception {
 
@@ -117,7 +117,7 @@ class SystemControllerTest {
                 );
     }
 
-    // Test 04: 존재하지 않는 API
+    // Test 04: 존재하지 않는 API 요청
     @Test
     void unknownEndpoint() throws Exception {
 
@@ -125,8 +125,6 @@ class SystemControllerTest {
                         get("/api/system/unknown")
                 )
 
-                .andExpect(
-                        status().isNotFound()
-                );
+                .andExpect(status().isNotFound());
     }
 }

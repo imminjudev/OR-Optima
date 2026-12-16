@@ -4,6 +4,8 @@ import com.oroptima.backend.dto.AlgorithmInfo;
 import com.oroptima.backend.dto.HealthResponse;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,34 +15,50 @@ public class SystemService {
 
     private final String applicationName;
     private final String version;
+    private final JdbcTemplate jdbcTemplate;
 
     public SystemService(
-
             @Value("${spring.application.name}")
             String applicationName,
 
             @Value("${oroptima.backend.version}")
-            String version
+            String version,
 
+            JdbcTemplate jdbcTemplate
     ) {
-
         this.applicationName = applicationName;
         this.version = version;
+        this.jdbcTemplate = jdbcTemplate;
     }
 
-    // 서버 상태 조회
     public HealthResponse getHealth() {
+
+        boolean databaseIntegrated = checkDatabase();
 
         return new HealthResponse(
                 applicationName,
-                "UP",
+                databaseIntegrated ? "UP" : "DEGRADED",
                 version,
                 false,
-                false
+                databaseIntegrated
         );
     }
 
-    // 알고리즘 목록 조회
+    private boolean checkDatabase() {
+
+        try {
+            Integer result = jdbcTemplate.queryForObject(
+                    "SELECT 1",
+                    Integer.class
+            );
+
+            return Integer.valueOf(1).equals(result);
+
+        } catch (DataAccessException exception) {
+            return false;
+        }
+    }
+
     public List<AlgorithmInfo> getAlgorithms() {
 
         return List.of(
