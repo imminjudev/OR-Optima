@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import org.springframework.web.server.ResponseStatusException;
 
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
 @RestControllerAdvice(
         assignableTypes = {
                 SchedulingController.class,
@@ -114,5 +116,21 @@ public class SchedulingExceptionHandler {
                         MediaType.APPLICATION_PROBLEM_JSON
                 )
                 .body(problem);
+    }
+
+    @ExceptionHandler(
+            MethodArgumentTypeMismatchException.class
+    )
+    public ResponseEntity<ProblemDetail> handleTypeMismatch(
+            MethodArgumentTypeMismatchException exception
+    ) {
+
+        return error(
+
+                HttpStatus.BAD_REQUEST,
+
+                "Invalid parameter: "
+                        + exception.getName()
+        );
     }
 }

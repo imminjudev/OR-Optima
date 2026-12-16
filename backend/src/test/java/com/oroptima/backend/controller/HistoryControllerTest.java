@@ -585,4 +585,48 @@ class HistoryControllerTest {
                                 .value(nullValue())
                 );
     }
+
+    @Test
+    void rejectInvalidStatusParameter() throws Exception {
+
+        mockMvc.perform(
+
+                        get("/api/experiments")
+
+                                .param("status", "INVALID")
+                )
+
+                .andExpect(status().isBadRequest())
+
+                .andExpect(
+
+                        jsonPath("$.detail")
+
+                                .value(
+                                        "Invalid parameter: status"
+                                )
+                );
+    }
+
+    @Test
+    void rejectNonNumericPage() throws Exception {
+
+        mockMvc.perform(
+
+                        get("/api/experiments")
+
+                                .param("page", "abc")
+                )
+
+                .andExpect(status().isBadRequest())
+
+                .andExpect(
+
+                        jsonPath("$.detail")
+
+                                .value(
+                                        "Invalid parameter: page"
+                                )
+                );
+    }
 }

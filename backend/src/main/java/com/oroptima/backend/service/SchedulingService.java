@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import com.oroptima.backend.dto.SolveRequest;
 import com.oroptima.backend.validation.ProblemValidator;
+import com.oroptima.backend.exception.SolverTimeoutException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -167,7 +168,24 @@ public class SchedulingService {
 
             return result;
 
-        } catch (IllegalStateException exception) {
+        } catch (SolverTimeoutException exception) {
+
+            log.warn(
+                    "Solver timed out: {}",
+                    request.algorithm()
+            );
+
+            throw new ResponseStatusException(
+
+                    HttpStatus.GATEWAY_TIMEOUT,
+
+                    "Solver execution timed out",
+
+                    exception
+            );
+        }
+        
+        catch (IllegalStateException exception) {
 
             log.error(
 
