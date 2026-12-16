@@ -118,6 +118,17 @@ add_oroptima_app(
     src/ga_main.cpp
 )
 
+# Unified Scheduling Application
+add_oroptima_app(
+    oroptima_solve
+    src/solve_main.cpp
+)
+
+target_link_libraries(
+    oroptima_solve PRIVATE
+    nlohmann_json::nlohmann_json
+)
+
 # Testing
 include(CTest)
 

@@ -15,7 +15,9 @@ public class SystemService {
 
     private final String applicationName;
     private final String version;
+
     private final JdbcTemplate jdbcTemplate;
+    private final SolverService solverService;
 
     public SystemService(
             @Value("${spring.application.name}")
@@ -24,22 +26,36 @@ public class SystemService {
             @Value("${oroptima.backend.version}")
             String version,
 
-            JdbcTemplate jdbcTemplate
+            JdbcTemplate jdbcTemplate,
+
+            SolverService solverService
     ) {
+
         this.applicationName = applicationName;
         this.version = version;
+
         this.jdbcTemplate = jdbcTemplate;
+        this.solverService = solverService;
     }
 
     public HealthResponse getHealth() {
 
-        boolean databaseIntegrated = checkDatabase();
+        boolean databaseIntegrated =
+                checkDatabase();
+
+        boolean engineIntegrated =
+                solverService.allAvailable();
+
+        String status =
+                databaseIntegrated && engineIntegrated
+                        ? "UP"
+                        : "DEGRADED";
 
         return new HealthResponse(
                 applicationName,
-                databaseIntegrated ? "UP" : "DEGRADED",
+                status,
                 version,
-                false,
+                engineIntegrated,
                 databaseIntegrated
         );
     }
@@ -47,6 +63,7 @@ public class SystemService {
     private boolean checkDatabase() {
 
         try {
+
             Integer result = jdbcTemplate.queryForObject(
                     "SELECT 1",
                     Integer.class
@@ -55,76 +72,85 @@ public class SystemService {
             return Integer.valueOf(1).equals(result);
 
         } catch (DataAccessException exception) {
+
             return false;
         }
+    }
+
+    private AlgorithmInfo algorithm(
+            String code,
+            String name,
+            String category,
+            String language
+    ) {
+
+        return new AlgorithmInfo(
+                code,
+                name,
+                category,
+                language,
+                solverService.isAvailable(code)
+        );
     }
 
     public List<AlgorithmInfo> getAlgorithms() {
 
         return List.of(
 
-                new AlgorithmInfo(
+                algorithm(
                         "fifo",
                         "First In First Out",
                         "HEURISTIC",
-                        "C++",
-                        false
+                        "C++"
                 ),
 
-                new AlgorithmInfo(
+                algorithm(
                         "spt",
                         "Shortest Processing Time",
                         "HEURISTIC",
-                        "C++",
-                        false
+                        "C++"
                 ),
 
-                new AlgorithmInfo(
+                algorithm(
                         "priority",
                         "Priority Scheduling",
                         "HEURISTIC",
-                        "C++",
-                        false
+                        "C++"
                 ),
 
-                new AlgorithmInfo(
+                algorithm(
                         "greedy",
                         "Greedy Local Search",
                         "HEURISTIC",
-                        "C++",
-                        false
+                        "C++"
                 ),
 
-                new AlgorithmInfo(
+                algorithm(
                         "sa",
                         "Simulated Annealing",
                         "METAHEURISTIC",
-                        "C++",
-                        false
+                        "C++"
                 ),
 
-                new AlgorithmInfo(
+                algorithm(
                         "ga",
                         "Genetic Algorithm",
                         "METAHEURISTIC",
-                        "C++",
-                        false
+                        "C++"
                 ),
 
-                new AlgorithmInfo(
+                algorithm(
                         "ga-ls",
                         "Genetic Algorithm + Local Search",
                         "METAHEURISTIC",
-                        "C++",
-                        false
+                        "C++"
                 ),
 
-                new AlgorithmInfo(
+                algorithm(
                         "cp-sat",
                         "Constraint Programming CP-SAT",
                         "EXACT",
-                        "Python",
-                        false
+                        "Python"
                 )
         );
     }
