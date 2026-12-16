@@ -23,7 +23,10 @@
 
             <div>
                 <strong>OR-Optima</strong>
-                <small>Operating Room Optimization</small>
+
+                <small>
+                    Operating Room Optimization
+                </small>
             </div>
 
         </a>
@@ -38,6 +41,10 @@
 
             <a href="/scheduling.html">
                 Scheduling
+            </a>
+
+            <a href="/results.html">
+                Results
             </a>
 
             <a href="#experiments">
@@ -78,15 +85,16 @@
 
         <div class="content">
 
-            <!-- Overview -->
-
             <section id="overview">
 
                 <div class="page-heading">
 
                     <div>
                         <h1>Dashboard</h1>
-                        <p>수술실 최적화 시스템 및 실험 현황</p>
+
+                        <p>
+                            수술실 최적화 시스템 및 실험 현황
+                        </p>
                     </div>
 
                     <button id="refresh-button"
@@ -106,58 +114,32 @@
                 <div class="stats-grid">
 
                     <article class="stat-card">
-
                         <span>전체 실험</span>
-
-                        <strong id="total-experiments">
-                            —
-                        </strong>
-
+                        <strong id="total-experiments">—</strong>
                         <small>Total experiments</small>
-
                     </article>
 
                     <article class="stat-card">
-
                         <span>완료된 실험</span>
-
-                        <strong id="completed-experiments">
-                            —
-                        </strong>
-
+                        <strong id="completed-experiments">—</strong>
                         <small>Completed jobs</small>
-
                     </article>
 
                     <article class="stat-card">
-
                         <span>저장된 데이터셋</span>
-
-                        <strong id="total-datasets">
-                            —
-                        </strong>
-
+                        <strong id="total-datasets">—</strong>
                         <small>Dataset snapshots</small>
-
                     </article>
 
                     <article class="stat-card accent">
-
                         <span>실행 가능 알고리즘</span>
-
-                        <strong id="available-algorithms">
-                            —
-                        </strong>
-
+                        <strong id="available-algorithms">—</strong>
                         <small>Available solvers</small>
-
                     </article>
 
                 </div>
 
             </section>
-
-            <!-- Recent Experiments -->
 
             <section id="experiments" class="panel">
 
@@ -176,7 +158,6 @@
                     <table>
 
                         <thead>
-
                             <tr>
                                 <th>ID</th>
                                 <th>Problem</th>
@@ -186,14 +167,12 @@
                                 <th>Runtime</th>
                                 <th>Created At</th>
                             </tr>
-
                         </thead>
 
                         <tbody id="experiment-table">
 
                             <tr>
-                                <td colspan="7"
-                                    class="empty">
+                                <td colspan="7" class="empty">
                                     불러오는 중...
                                 </td>
                             </tr>
@@ -208,15 +187,10 @@
 
             <div class="bottom-grid">
 
-                <!-- Algorithms -->
-
-                <section id="algorithms"
-                         class="panel">
+                <section id="algorithms" class="panel">
 
                     <div class="panel-header">
-
                         <h2>최적화 알고리즘</h2>
-
                     </div>
 
                     <div id="algorithm-list"
@@ -228,15 +202,10 @@
 
                 </section>
 
-                <!-- System Status -->
-
-                <section id="system"
-                         class="panel">
+                <section id="system" class="panel">
 
                     <div class="panel-header">
-
                         <h2>시스템 상태</h2>
-
                     </div>
 
                     <div class="system-list">
@@ -250,7 +219,9 @@
 
                             <span id="backend-status"
                                   class="badge neutral">
+
                                 —
+
                             </span>
 
                         </div>
@@ -264,7 +235,9 @@
 
                             <span id="database-status"
                                   class="badge neutral">
+
                                 —
+
                             </span>
 
                         </div>
@@ -277,13 +250,17 @@
                                     Optimization Engine
                                 </strong>
 
-                                <small>C++ / Python</small>
+                                <small>
+                                    C++ / Python
+                                </small>
 
                             </div>
 
                             <span id="engine-status"
                                   class="badge neutral">
+
                                 —
+
                             </span>
 
                         </div>

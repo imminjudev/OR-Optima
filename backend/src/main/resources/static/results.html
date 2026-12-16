@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>OR-Optima | Results</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/results.css">
+    <script src="/js/results.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">OR</span>
+
+            <div>
+                <strong>OR-Optima</strong>
+                <small>Operating Room Optimization</small>
+            </div>
+        </a>
+
+        <nav class="navigation">
+
+            <span class="nav-label">WORKSPACE</span>
+
+            <a href="/">Dashboard</a>
+
+            <a href="/scheduling.html">Scheduling</a>
+
+            <a href="/results.html"
+               class="active"
+               aria-current="page">
+                Results
+            </a>
+
+            <a href="/#experiments">Experiments</a>
+
+            <a href="/#algorithms">Algorithms</a>
+
+            <a href="/#system">System Status</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>Research Edition</span>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="breadcrumb">
+                OR-Optima <span>/</span> Results
+            </div>
+        </header>
+
+        <div class="content results-page">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Optimization Results</h1>
+                    <p>수술실 배정 결과 및 알고리즘 성능 분석</p>
+                </div>
+            </div>
+
+            <!-- Experiment selection -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+                    <h2>실험 선택</h2>
+                </div>
+
+                <form id="result-form" class="result-form">
+
+                    <div class="result-field">
+
+                        <label for="recent-jobs">
+                            최근 완료된 실험
+                        </label>
+
+                        <select id="recent-jobs">
+                            <option value="">
+                                불러오는 중...
+                            </option>
+                        </select>
+
+                    </div>
+
+                    <div class="result-field">
+
+                        <label for="job-id-input">
+                            Experiment / Job ID
+                        </label>
+
+                        <input id="job-id-input"
+                               type="text"
+                               inputmode="numeric"
+                               pattern="[1-9][0-9]*"
+                               placeholder="실험 ID 입력"
+                               required>
+
+                    </div>
+
+                    <button id="load-result"
+                            class="button"
+                            type="submit">
+                        결과 조회
+                    </button>
+
+                </form>
+
+                <p id="status-message"
+                   class="result-message"
+                   role="status">
+                    조회할 실험을 선택하세요.
+                </p>
+
+            </section>
+
+            <!-- Summary -->
+
+            <section id="summary-panel"
+                     class="panel"
+                     hidden>
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2 id="summary-problem">—</h2>
+
+                        <p id="summary-job"
+                           class="muted">—</p>
+                    </div>
+
+                    <span id="summary-status"
+                          class="badge neutral">—</span>
+
+                </div>
+
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+                        <span>Objective Value</span>
+                        <strong id="summary-objective">—</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>Solver Runtime</span>
+                        <strong id="summary-runtime">—</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>이용률</span>
+                        <strong id="summary-utilization">—</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>배정된 수술</span>
+                        <strong id="summary-assigned">—</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>미배정 수술</span>
+                        <strong id="summary-unassigned">—</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>제약 검증</span>
+                        <strong id="summary-verified">—</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div id="visualizations" hidden>
+
+                <!-- Gantt chart -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <h2>Operating Room Schedule</h2>
+                    </div>
+
+                    <div class="chart-body">
+
+                        <div class="gantt-legend">
+
+                            <span>
+                                <i class="legend-color elective"></i>
+                                예약 수술
+                            </span>
+
+                            <span>
+                                <i class="legend-color emergency"></i>
+                                응급 수술
+                            </span>
+
+                            <span>
+                                <i class="legend-color overtime"></i>
+                                정규 근무 이후
+                            </span>
+
+                            <span>
+                                <i class="legend-color unavailable"></i>
+                                사용 불가 시간
+                            </span>
+
+                        </div>
+
+                        <div class="gantt-scroll">
+
+                            <div id="gantt-chart"
+                                 class="gantt-chart">
+                            </div>
+
+                        </div>
+
+                        <p id="gantt-message"
+                           class="muted"></p>
+
+                        <div id="surgery-detail"
+                             class="surgery-detail"
+                             aria-live="polite">
+
+                            수술을 선택하면 상세 자원이 표시됩니다.
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Convergence chart -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <h2>Convergence Analysis</h2>
+                    </div>
+
+                    <div class="chart-body">
+
+                        <div id="trace-summary"
+                             class="trace-summary"
+                             hidden>
+
+                            <div>
+                                <span>첫 기록 목적함수</span>
+                                <strong id="trace-initial">—</strong>
+                            </div>
+
+                            <div>
+                                <span>마지막 기록 목적함수</span>
+                                <strong id="trace-final">—</strong>
+                            </div>
+
+                            <div>
+                                <span>개선율</span>
+                                <strong id="trace-improvement">—</strong>
+                            </div>
+
+                        </div>
+
+                        <canvas id="convergence-chart"
+                                role="img"
+                                aria-label="최적화 수렴 그래프"
+                                hidden>
+                            브라우저가 Canvas를 지원하지 않습니다.
+                        </canvas>
+
+                        <p id="trace-message"
+                           class="muted"></p>
+
+                    </div>
+
+                </section>
+
+                <!-- Schedule table -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <h2>수술 배정 상세</h2>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>수술 ID</th>
+                                    <th>수술 종류</th>
+                                    <th>우선순위</th>
+                                    <th>수술실</th>
+                                    <th>시작</th>
+                                    <th>종료</th>
+                                    <th>소요시간</th>
+                                    <th>담당 의사</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="schedule-table">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <!-- Unassigned surgeries -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+
+                        <h2>미배정 수술</h2>
+
+                        <span id="unassigned-count"
+                              class="badge neutral">—</span>
+
+                    </div>
+
+                    <div id="unassigned-list"
+                         class="chart-body">
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="footer">
+                OR-Optima · Synthetic Data Research System
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
