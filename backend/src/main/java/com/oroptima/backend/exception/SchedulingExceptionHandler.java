@@ -1,6 +1,8 @@
 package com.oroptima.backend.exception;
 
 import com.oroptima.backend.controller.SchedulingController;
+import com.oroptima.backend.controller.HistoryController;
+
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -17,7 +19,10 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestControllerAdvice(
-        assignableTypes = SchedulingController.class
+        assignableTypes = {
+                SchedulingController.class,
+                HistoryController.class
+        }
 )
 public class SchedulingExceptionHandler {
 
