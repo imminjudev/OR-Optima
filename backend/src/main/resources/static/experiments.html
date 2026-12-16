@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>OR-Optima | Experiments</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/experiments.css">
+    <script src="/js/experiments.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <a href="/" class="brand">
+
+            <span class="brand-icon">OR</span>
+
+            <div>
+                <strong>OR-Optima</strong>
+                <small>Operating Room Optimization</small>
+            </div>
+
+        </a>
+
+        <nav class="navigation">
+
+            <span class="nav-label">WORKSPACE</span>
+
+            <a href="/">Dashboard</a>
+
+            <a href="/scheduling.html">Scheduling</a>
+
+            <a href="/results.html">Results</a>
+
+            <a href="/experiments.html"
+               class="active"
+               aria-current="page">
+                Experiments
+            </a>
+
+            <a href="/#algorithms">Algorithms</a>
+
+            <a href="/#system">System Status</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>Research Edition</span>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                OR-Optima <span>/</span> Experiments
+            </div>
+
+        </header>
+
+        <div class="content experiments-page">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Experiment History</h1>
+                    <p>실험 이력 관리 및 알고리즘 비교 분석</p>
+                </div>
+
+            </div>
+
+            <!-- Filters -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+                    <h2>실험 검색</h2>
+                </div>
+
+                <form id="filter-form"
+                      class="filter-form">
+
+                    <div class="filter-field">
+
+                        <label for="problem-filter">
+                            Problem ID
+                        </label>
+
+                        <input id="problem-filter"
+                               type="text"
+                               placeholder="정확한 Problem ID 입력">
+
+                    </div>
+
+                    <div class="filter-field">
+
+                        <label for="algorithm-filter">
+                            Algorithm
+                        </label>
+
+                        <select id="algorithm-filter">
+                            <option value="">전체</option>
+                            <option value="fifo">FIFO</option>
+                            <option value="spt">SPT</option>
+                            <option value="priority">PRIORITY</option>
+                            <option value="greedy">GREEDY</option>
+                            <option value="sa">SA</option>
+                            <option value="ga">GA</option>
+                            <option value="ga-ls">GA-LS</option>
+                            <option value="cp-sat">CP-SAT</option>
+                        </select>
+
+                    </div>
+
+                    <div class="filter-field">
+
+                        <label for="status-filter">
+                            Status
+                        </label>
+
+                        <select id="status-filter">
+                            <option value="">전체</option>
+                            <option value="COMPLETED" selected>
+                                COMPLETED
+                            </option>
+                            <option value="RUNNING">RUNNING</option>
+                            <option value="PENDING">PENDING</option>
+                            <option value="FAILED">FAILED</option>
+                        </select>
+
+                    </div>
+
+                    <button id="search-button"
+                            class="button"
+                            type="submit">
+                        검색
+                    </button>
+
+                    <button id="reset-button"
+                            class="button secondary"
+                            type="button">
+                        초기화
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Experiment history -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <h2>실험 목록</h2>
+
+                    <span id="history-total"
+                          class="muted">—</span>
+
+                </div>
+
+                <p id="history-message"
+                   class="experiment-message"
+                   role="status"></p>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>선택</th>
+                                <th>ID</th>
+                                <th>Problem</th>
+                                <th>Algorithm</th>
+                                <th>Status</th>
+                                <th>Seed</th>
+                                <th>Objective</th>
+                                <th>Runtime</th>
+                                <th>Created At</th>
+                                <th>Result</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="history-table">
+
+                            <tr>
+                                <td colspan="10" class="empty">
+                                    불러오는 중...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="pagination">
+
+                    <button id="previous-page"
+                            class="button secondary"
+                            type="button"
+                            disabled>
+                        이전
+                    </button>
+
+                    <span id="page-indicator">—</span>
+
+                    <button id="next-page"
+                            class="button secondary"
+                            type="button"
+                            disabled>
+                        다음
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Selected experiments -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <h2>비교 대상</h2>
+
+                    <span id="selection-count"
+                          class="badge neutral">
+                        0 / 20
+                    </span>
+
+                </div>
+
+                <div class="experiment-body">
+
+                    <div id="selected-jobs"
+                         class="selected-jobs">
+                    </div>
+
+                    <p id="selection-message"
+                       class="muted">
+
+                        동일한 입력 데이터로 완료된
+                        실험을 2개 이상 선택하세요.
+
+                    </p>
+
+                    <div class="action-row">
+
+                        <button id="compare-button"
+                                class="button"
+                                type="button"
+                                disabled>
+                            알고리즘 비교
+                        </button>
+
+                        <button id="clear-selection"
+                                class="button secondary"
+                                type="button"
+                                disabled>
+                            선택 해제
+                        </button>
+
+                    </div>
+
+                    <p id="compare-message"
+                       class="experiment-message"
+                       role="status"></p>
+
+                </div>
+
+            </section>
+
+            <!-- Comparison -->
+
+            <div id="comparison-panel" hidden>
+
+                <section class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Comparison Summary</h2>
+
+                            <p id="comparison-problem"
+                               class="muted">—</p>
+                        </div>
+
+                        <button id="download-csv"
+                                class="button secondary"
+                                type="button">
+                            CSV 다운로드
+                        </button>
+
+                    </div>
+
+                    <div class="comparison-summary">
+
+                        <article class="comparison-card">
+
+                            <span>비교 실험</span>
+
+                            <strong id="comparison-count">—</strong>
+
+                        </article>
+
+                        <article class="comparison-card best-card">
+
+                            <span>Best Observed Objective</span>
+
+                            <strong id="best-observed">—</strong>
+
+                            <small>선택한 실험 중 최선값</small>
+
+                        </article>
+
+                        <article class="comparison-card">
+
+                            <span>Proven Optimal Objective</span>
+
+                            <strong id="proven-optimal">—</strong>
+
+                            <small>최적성이 증명된 목적함수</small>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <!-- Comparison graph -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+
+                        <h2>Algorithm Performance</h2>
+
+                        <select id="metric-select"
+                                class="metric-select"
+                                aria-label="비교 지표">
+
+                            <option value="objective">
+                                Objective
+                            </option>
+
+                            <option value="runtime">
+                                Runtime
+                            </option>
+
+                            <option value="utilization">
+                                Utilization
+                            </option>
+
+                            <option value="overtime">
+                                Overtime
+                            </option>
+
+                            <option value="emergencyWait">
+                                Emergency Waiting
+                            </option>
+
+                            <option value="electiveWait">
+                                Elective Waiting
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="experiment-body">
+
+                        <p id="chart-description"
+                           class="muted"></p>
+
+                        <div id="comparison-chart"
+                             class="comparison-chart">
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Comparison table -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <h2>Detailed Comparison</h2>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Job</th>
+                                    <th>Algorithm</th>
+                                    <th>Seed</th>
+                                    <th>Configuration</th>
+                                    <th>Solver Status</th>
+                                    <th>Has Solution</th>
+                                    <th>Verified</th>
+                                    <th>Proven Optimal</th>
+                                    <th>Objective</th>
+                                    <th>Runtime (ms)</th>
+                                    <th>Utilization (%)</th>
+                                    <th>Completion (%)</th>
+                                    <th>Unassigned</th>
+                                    <th>Overtime (min)</th>
+                                    <th>Emergency Wait (min)</th>
+                                    <th>Elective Wait (min)</th>
+                                    <th>Best Gap (%)</th>
+                                    <th>Optimality Gap (%)</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="comparison-table">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="comparison-note">
+
+                        Best Gap은 관측된 최선값을,
+                        Optimality Gap은 증명된 최적해를
+                        기준으로 계산합니다.
+
+                        기준값이 없거나 0 이하이면
+                        해당 Gap은 표시하지 않습니다.
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="footer">
+                OR-Optima · Synthetic Data Research System
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
