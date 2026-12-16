@@ -29,7 +29,11 @@ public class ProblemDataset {
     private String problemId;
 
     @Lob
-    @Column(nullable = false, updatable = false)
+    @Column(
+            nullable = false,
+            updatable = false,
+            columnDefinition = "LONGTEXT"
+    )
     private String problemJson;
 
     @Column(nullable = false, updatable = false)

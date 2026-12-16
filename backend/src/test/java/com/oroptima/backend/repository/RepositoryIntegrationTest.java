@@ -125,9 +125,9 @@ class RepositoryIntegrationTest {
         experiment.markRunning();
 
         experiment.complete(
-                5270L,
+                new java.math.BigDecimal("5270.125"),
                 125.5,
-                "{\"objective\":5270}"
+                "{\"objective\":5270.125}"
         );
 
         experimentRepository.saveAndFlush(experiment);
@@ -144,13 +144,13 @@ class RepositoryIntegrationTest {
                 .isEqualTo(ExperimentStatus.COMPLETED);
 
         assertThat(found.getObjectiveValue())
-                .isEqualTo(5270L);
+                .isEqualByComparingTo("5270.125");
 
         assertThat(found.getRuntimeMillis())
                 .isEqualTo(125.5);
 
         assertThat(found.getResultJson())
-                .isEqualTo("{\"objective\":5270}");
+                .isEqualTo("{\"objective\":5270.125}");
 
         assertThat(found.getStartedAt())
                 .isNotNull();
@@ -260,7 +260,7 @@ class RepositoryIntegrationTest {
 
         assertThatThrownBy(
                 () -> experiment.complete(
-                        100L,
+                        new java.math.BigDecimal("100"),
                         20.0,
                         "{}"
                 )
@@ -269,7 +269,7 @@ class RepositoryIntegrationTest {
         experiment.markRunning();
 
         experiment.complete(
-                100L,
+                new java.math.BigDecimal("100"),
                 20.0,
                 "{}"
         );

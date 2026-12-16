@@ -2,6 +2,7 @@ package com.oroptima.backend.entity;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 
 @Entity
@@ -38,30 +39,28 @@ public class SchedulingExperiment {
     private long seed;
 
     @Lob
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "LONGTEXT")
     private String parametersJson;
 
-    @Column
-    private Long objectiveValue;
+    @Column(precision = 38, scale = 12)
+    private BigDecimal objectiveValue;
 
     @Column
     private Double runtimeMillis;
 
     @Lob
-    @Column
+    @Column(columnDefinition = "LONGTEXT")
     private String resultJson;
 
     @Lob
-    @Column
+    @Column(columnDefinition = "LONGTEXT")
     private String errorMessage;
 
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
-    @Column
     private Instant startedAt;
 
-    @Column
     private Instant completedAt;
 
     @Version
@@ -76,10 +75,12 @@ public class SchedulingExperiment {
             long seed,
             String parametersJson
     ) {
+
         this.dataset = dataset;
         this.algorithm = algorithm;
         this.seed = seed;
         this.parametersJson = parametersJson;
+
         this.status = ExperimentStatus.PENDING;
         this.createdAt = Instant.now();
     }
@@ -87,6 +88,7 @@ public class SchedulingExperiment {
     public void markRunning() {
 
         if (status != ExperimentStatus.PENDING) {
+
             throw new IllegalStateException(
                     "Only pending experiments can start."
             );
@@ -97,11 +99,13 @@ public class SchedulingExperiment {
     }
 
     public void complete(
-            Long objectiveValue,
+            BigDecimal objectiveValue,
             double runtimeMillis,
             String resultJson
     ) {
+
         if (status != ExperimentStatus.RUNNING) {
+
             throw new IllegalStateException(
                     "Only running experiments can complete."
             );
@@ -116,6 +120,7 @@ public class SchedulingExperiment {
         }
 
         if (resultJson == null || resultJson.isBlank()) {
+
             throw new IllegalArgumentException(
                     "Result JSON is required."
             );
@@ -168,7 +173,7 @@ public class SchedulingExperiment {
         return parametersJson;
     }
 
-    public Long getObjectiveValue() {
+    public BigDecimal getObjectiveValue() {
         return objectiveValue;
     }
 

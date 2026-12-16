@@ -27,10 +27,11 @@ public class SchedulingService {
     private final ProblemValidator validator;
 
     private final Semaphore executionPermit =
-            new Semaphore(1);
+            new Semaphore(1, true);
 
     public SchedulingService(
             SolverService solverService,
+
             ProblemValidator validator
     ) {
 
@@ -38,47 +39,107 @@ public class SchedulingService {
         this.validator = validator;
     }
 
-    public ObjectNode solve(SolveRequest request) {
+    // 공통 요청 검증
+    public void validateRequest(
+            SolveRequest request
+    ) {
 
-        // 1. 문제 인스턴스 검증
         validator.validate(
+
                 request.problemDocument(),
+
                 request.algorithm()
         );
 
-        // 2. 솔버 실행 가능 여부 확인
         if (!solverService.isAvailable(
                 request.algorithm()
         )) {
 
             throw new ResponseStatusException(
+
                     HttpStatus.SERVICE_UNAVAILABLE,
 
                     "Solver is not available"
             );
         }
+    }
 
-        // 3. 동시 실행 제한
+    // 기존 동기식 실행
+    public ObjectNode solve(
+            SolveRequest request
+    ) {
+
+        validateRequest(request);
+
         if (!executionPermit.tryAcquire()) {
 
             throw new ResponseStatusException(
+
                     HttpStatus.TOO_MANY_REQUESTS,
 
                     "Another scheduling request is running"
             );
         }
 
+        return execute(
+                request,
+                () -> {}
+        );
+    }
+
+    // 비동기 작업용 실행
+    public ObjectNode solveQueued(
+            SolveRequest request,
+            Runnable onStart
+    ) {
+
+        validateRequest(request);
+
         try {
 
+            // 기존 실행이 끝날 때까지 대기
+            executionPermit.acquire();
+
+        } catch (InterruptedException exception) {
+
+            Thread.currentThread().interrupt();
+
+            throw new IllegalStateException(
+
+                    "Scheduling request interrupted",
+
+                    exception
+            );
+        }
+
+        return execute(
+                request,
+                onStart
+        );
+    }
+
+    // 동기식과 비동기식에서 공통 사용
+    private ObjectNode execute(
+            SolveRequest request,
+            Runnable onStart
+    ) {
+
+        try {
+
+            // 실행 권한을 얻은 후 RUNNING으로 전환
+            onStart.run();
+
             log.info(
+
                     "Scheduling started: algorithm={}, budget={}, seed={}",
 
                     request.algorithm(),
+
                     request.budget(),
+
                     request.seed()
             );
 
-            // 4. 기존 C++ / Python 엔진 실행
             ObjectNode result = solverService.solve(
 
                     request.problemDocument()
@@ -96,6 +157,7 @@ public class SchedulingService {
             );
 
             log.info(
+
                     "Scheduling completed: algorithm={}, status={}",
 
                     request.algorithm(),
@@ -108,12 +170,16 @@ public class SchedulingService {
         } catch (IllegalStateException exception) {
 
             log.error(
+
                     "Scheduling failed: {}",
+
                     request.algorithm(),
+
                     exception
             );
 
             throw new ResponseStatusException(
+
                     HttpStatus.BAD_GATEWAY,
 
                     "Solver execution failed",
