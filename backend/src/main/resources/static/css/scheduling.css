@@ -1,0 +1,343 @@
+[hidden] {
+    display: none !important;
+}
+
+.scheduling-page .page-heading {
+    margin-bottom: 28px;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.workspace-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.panel-body {
+    padding: 24px;
+}
+
+/* Form */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.field label {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 12px;
+    color: var(--text);
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.field input:focus,
+.field select:focus {
+    outline: 2px solid #99e0d7;
+    outline-offset: 1px;
+    border-color: var(--primary);
+}
+
+.field input:disabled,
+.field select:disabled {
+    color: var(--muted);
+    background: #f1f5f9;
+}
+
+.field small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.input-row input {
+    flex: 1;
+}
+
+.dataset-actions,
+.job-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.button.secondary {
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    font-size: 12px;
+}
+
+.button.secondary:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+.button:disabled,
+fieldset:disabled .button {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.section-divider {
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+}
+
+/* Dataset preview */
+
+.dataset-preview {
+    background: #f8fafc;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.dataset-preview h3 {
+    font-size: 15px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.dataset-preview p {
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.resource-grid > div {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 14px;
+}
+
+.resource-grid span,
+.job-grid span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.resource-grid strong {
+    font-size: 23px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Configuration */
+
+.parameter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+}
+
+.configuration-note {
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 15px;
+    border-radius: 8px;
+    line-height: 1.8;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.run-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 15px;
+}
+
+/* Messages */
+
+.message {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.message:empty {
+    display: none;
+}
+
+.message.error {
+    color: var(--danger);
+}
+
+.message.success {
+    color: var(--success);
+}
+
+/* Job monitor */
+
+.job-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.job-grid > div {
+    min-width: 0;
+}
+
+.job-grid strong {
+    font-size: 19px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.job-progress {
+    width: 100%;
+    height: 7px;
+    margin: 25px 0 18px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.job-progress div {
+    width: 35%;
+    height: 100%;
+    background: var(--primary);
+    border-radius: 10px;
+    animation: progress 1.6s ease-in-out infinite;
+}
+
+@keyframes progress {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(300%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .job-progress div {
+        animation: none;
+    }
+}
+
+/* Results */
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.result-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 20px;
+}
+
+.result-card span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.result-card strong {
+    display: block;
+    font-size: 26px;
+    letter-spacing: -0.7px;
+    margin-top: 12px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.result-card small {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.primary-result {
+    border-color: #b5e0d9;
+    background: var(--primary-light);
+}
+
+.primary-result strong {
+    color: var(--primary);
+}
+
+/* Responsive */
+
+@media (max-width: 1250px) {
+    .workspace-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .result-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .panel-body {
+        padding: 18px;
+    }
+
+    .job-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .resource-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .input-row {
+        flex-wrap: wrap;
+    }
+
+    .input-row input {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .result-grid,
+    .parameter-grid {
+        grid-template-columns: 1fr;
+    }
+}

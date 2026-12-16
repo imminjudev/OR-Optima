@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>OR-Optima | Scheduling</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/scheduling.css">
+
+    <script src="/js/scheduling.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">OR</span>
+            <div>
+                <strong>OR-Optima</strong>
+                <small>Operating Room Optimization</small>
+            </div>
+        </a>
+
+        <nav class="navigation">
+            <span class="nav-label">WORKSPACE</span>
+
+            <a href="/">Dashboard</a>
+
+            <a href="/scheduling.html" class="active"
+               aria-current="page">
+                Scheduling
+            </a>
+
+            <a href="/#experiments">Experiments</a>
+            <a href="/#algorithms">Algorithms</a>
+            <a href="/#system">System Status</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>Research Edition</span>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="breadcrumb">
+                OR-Optima <span>/</span> Scheduling
+            </div>
+        </header>
+
+        <div class="content scheduling-page">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Scheduling Workspace</h1>
+                    <p>수술실 스케줄링 최적화 실험</p>
+                </div>
+            </div>
+
+            <form id="scheduling-form">
+
+                <fieldset id="settings-fields">
+
+                    <div class="workspace-grid">
+
+                        <!-- Dataset -->
+                        <section class="panel">
+
+                            <div class="panel-header">
+                                <h2>Dataset</h2>
+                            </div>
+
+                            <div class="panel-body">
+
+                                <div class="field">
+
+                                    <label for="dataset-file">
+                                        JSON 파일 불러오기
+                                    </label>
+
+                                    <div class="input-row">
+                                        <input id="dataset-file"
+                                               type="file"
+                                               accept=".json,application/json">
+
+                                        <button id="load-file"
+                                                class="button secondary"
+                                                type="button">
+                                            불러오기
+                                        </button>
+                                    </div>
+
+                                </div>
+
+                                <div class="section-divider"></div>
+
+                                <div class="field">
+
+                                    <label for="saved-dataset">
+                                        저장된 데이터셋
+                                    </label>
+
+                                    <select id="saved-dataset">
+                                        <option value="">
+                                            불러오는 중...
+                                        </option>
+                                    </select>
+
+                                    <div class="dataset-actions">
+
+                                        <button id="previous-page"
+                                                class="button secondary"
+                                                type="button"
+                                                disabled>
+                                            이전
+                                        </button>
+
+                                        <span id="dataset-page"
+                                              class="muted">
+                                            —
+                                        </span>
+
+                                        <button id="next-page"
+                                                class="button secondary"
+                                                type="button"
+                                                disabled>
+                                            다음
+                                        </button>
+
+                                        <button id="load-dataset"
+                                                class="button secondary"
+                                                type="button"
+                                                disabled>
+                                            선택 데이터셋 불러오기
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <p id="dataset-message"
+                                   class="message"
+                                   role="status"></p>
+
+                                <div class="dataset-preview">
+
+                                    <span class="muted">
+                                        현재 데이터셋
+                                    </span>
+
+                                    <h3 id="problem-id">
+                                        선택된 데이터셋 없음
+                                    </h3>
+
+                                    <p id="dataset-source"
+                                       class="muted">—</p>
+
+                                    <div class="resource-grid">
+
+                                        <div>
+                                            <span>수술</span>
+                                            <strong id="surgery-count">—</strong>
+                                        </div>
+
+                                        <div>
+                                            <span>응급 수술</span>
+                                            <strong id="emergency-count">—</strong>
+                                        </div>
+
+                                        <div>
+                                            <span>수술실</span>
+                                            <strong id="room-count">—</strong>
+                                        </div>
+
+                                        <div>
+                                            <span>의사</span>
+                                            <strong id="surgeon-count">—</strong>
+                                        </div>
+
+                                        <div>
+                                            <span>간호사</span>
+                                            <strong id="nurse-count">—</strong>
+                                        </div>
+
+                                        <div>
+                                            <span>이동식 장비</span>
+                                            <strong id="equipment-count">—</strong>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <!-- Configuration -->
+                        <section class="panel">
+
+                            <div class="panel-header">
+                                <h2>Solver Configuration</h2>
+                            </div>
+
+                            <div class="panel-body">
+
+                                <div class="field">
+                                    <label for="algorithm">Algorithm</label>
+
+                                    <select id="algorithm" required>
+                                        <option value="">
+                                            알고리즘 불러오는 중...
+                                        </option>
+                                    </select>
+
+                                    <small id="algorithm-description"
+                                           class="muted"></small>
+                                </div>
+
+                                <div class="parameter-grid">
+
+                                    <div class="field">
+
+                                        <label for="budget">
+                                            Budget
+                                        </label>
+
+                                        <input id="budget"
+                                               type="number"
+                                               value="200"
+                                               min="1"
+                                               max="100000"
+                                               step="1"
+                                               required>
+
+                                        <small>탐색 예산 · C++</small>
+
+                                    </div>
+
+                                    <div class="field">
+
+                                        <label for="seed">Seed</label>
+
+                                        <input id="seed"
+                                               type="number"
+                                               value="42"
+                                               min="0"
+                                               max="2147483647"
+                                               step="1"
+                                               required>
+
+                                        <small>난수 시드</small>
+
+                                    </div>
+
+                                    <div class="field">
+
+                                        <label for="time-limit">
+                                            Time Limit (s)
+                                        </label>
+
+                                        <input id="time-limit"
+                                               type="number"
+                                               value="30"
+                                               min="1"
+                                               max="300"
+                                               step="1"
+                                               required>
+
+                                        <small>CP-SAT 전용</small>
+
+                                    </div>
+
+                                    <div class="field">
+
+                                        <label for="workers">
+                                            Workers
+                                        </label>
+
+                                        <input id="workers"
+                                               type="number"
+                                               value="1"
+                                               min="1"
+                                               max="8"
+                                               step="1"
+                                               required>
+
+                                        <small>CP-SAT 전용</small>
+
+                                    </div>
+
+                                </div>
+
+                                <div id="solver-note"
+                                     class="configuration-note"></div>
+
+                                <p id="form-message"
+                                   class="message"
+                                   role="status"></p>
+
+                                <button id="run-button"
+                                        class="button run-button"
+                                        type="submit"
+                                        disabled>
+                                    최적화 실행
+                                </button>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </fieldset>
+
+            </form>
+
+            <!-- Job monitor -->
+            <section class="panel">
+
+                <div class="panel-header">
+                    <h2>Job Monitor</h2>
+
+                    <span id="job-status"
+                          class="badge neutral">
+                        IDLE
+                    </span>
+
+                </div>
+
+                <div class="panel-body">
+
+                    <div class="job-grid">
+
+                        <div>
+                            <span>Job ID</span>
+                            <strong id="job-id">—</strong>
+                        </div>
+
+                        <div>
+                            <span>Algorithm</span>
+                            <strong id="job-algorithm">—</strong>
+                        </div>
+
+                        <div>
+                            <span>Solver Status</span>
+                            <strong id="solver-status">—</strong>
+                        </div>
+
+                        <div>
+                            <span>Runtime</span>
+                            <strong id="job-runtime">—</strong>
+                        </div>
+
+                    </div>
+
+                    <div id="job-progress"
+                         class="job-progress"
+                         hidden>
+                        <div></div>
+                    </div>
+
+                    <p id="job-message"
+                       class="message"
+                       role="status">
+                        실행할 작업을 기다리고 있습니다.
+                    </p>
+
+                    <div class="job-actions">
+
+                        <button id="retry-status"
+                                class="button secondary"
+                                type="button"
+                                disabled>
+                            상태 다시 조회
+                        </button>
+
+                        <button id="download-result"
+                                class="button secondary"
+                                type="button"
+                                disabled>
+                            결과 JSON 다운로드
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Optimization result -->
+            <section id="result-panel" class="panel" hidden>
+
+                <div class="panel-header">
+                    <h2>Optimization Result</h2>
+
+                    <span id="verified-status"
+                          class="badge neutral">—</span>
+                </div>
+
+                <div class="panel-body">
+
+                    <div class="result-grid">
+
+                        <div class="result-card primary-result">
+                            <span>Objective Value</span>
+                            <strong id="result-objective">—</strong>
+                            <small>최소화 목적함수</small>
+                        </div>
+
+                        <div class="result-card">
+                            <span>수술실 가동률</span>
+                            <strong id="result-utilization">—</strong>
+                        </div>
+
+                        <div class="result-card">
+                            <span>배정된 수술</span>
+                            <strong id="result-assigned">—</strong>
+                        </div>
+
+                        <div class="result-card">
+                            <span>총 초과근무</span>
+                            <strong id="result-overtime">—</strong>
+                        </div>
+
+                        <div class="result-card">
+                            <span>응급 환자 대기시간</span>
+                            <strong id="result-emergency-wait">—</strong>
+                        </div>
+
+                        <div class="result-card">
+                            <span>예약 환자 대기시간</span>
+                            <strong id="result-elective-wait">—</strong>
+                        </div>
+
+                        <div class="result-card">
+                            <span>유휴시간</span>
+                            <strong id="result-idle">—</strong>
+                        </div>
+
+                        <div class="result-card">
+                            <span>완료율</span>
+                            <strong id="result-completion">—</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                OR-Optima · Synthetic Data Research System
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
