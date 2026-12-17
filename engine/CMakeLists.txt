@@ -34,6 +34,7 @@ add_library(oroptima_core STATIC
     src/scheduler/DynamicRescheduler.cpp
     src/scheduler/EventProcessor.cpp
     src/scheduler/EventDrivenScheduler.cpp
+    src/simulation/DurationSampler.cpp
 )
 
 target_include_directories(oroptima_core PUBLIC
@@ -276,6 +277,14 @@ if(BUILD_TESTING)
         event_driven_scheduler_test
         tests/EventDrivenSchedulerTest.cpp
         EventDrivenSchedulerTest
+    )
+
+    # Duration Sampler Test
+
+    add_oroptima_test(
+        duration_sampler_test
+        tests/DurationSamplerTest.cpp
+        DurationSamplerTest
     )
 
     # Dynamic CLI integration test
