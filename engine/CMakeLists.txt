@@ -7,14 +7,17 @@ project(
 )
 
 # C++ Standard
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # External Library
+
 find_package(nlohmann_json 3.9 REQUIRED)
 
 # Core Engine Library
+
 add_library(oroptima_core STATIC
     src/Engine.cpp
     src/generator/SyntheticDataGenerator.cpp
@@ -27,6 +30,7 @@ add_library(oroptima_core STATIC
     src/scheduler/ExactSolutionValidator.cpp
     src/scheduler/SimulatedAnnealingScheduler.cpp
     src/scheduler/GeneticAlgorithmScheduler.cpp
+    src/scheduler/StabilityEvaluator.cpp
 )
 
 target_include_directories(oroptima_core PUBLIC
@@ -225,6 +229,14 @@ if(BUILD_TESTING)
         frozen_schedule_decoder_test
         tests/FrozenScheduleDecoderTest.cpp
         FrozenScheduleDecoderTest
+    )
+
+    # Stability Evaluator Test
+
+    add_oroptima_test(
+        stability_evaluator_test
+        tests/StabilityEvaluatorTest.cpp
+        StabilityEvaluatorTest
     )
 
 endif()
