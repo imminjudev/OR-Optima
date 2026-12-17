@@ -141,6 +141,18 @@ target_link_libraries(
     nlohmann_json::nlohmann_json
 )
 
+# Dynamic Scheduling Application
+
+add_oroptima_app(
+    oroptima_reschedule
+    src/reschedule_main.cpp
+)
+
+target_link_libraries(
+    oroptima_reschedule PRIVATE
+    nlohmann_json::nlohmann_json
+)
+
 # Testing
 
 include(CTest)
@@ -265,5 +277,19 @@ if(BUILD_TESTING)
         tests/EventDrivenSchedulerTest.cpp
         EventDrivenSchedulerTest
     )
+
+    # Dynamic CLI integration test
+
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+
+    if(Python3_Interpreter_FOUND)
+        add_test(
+            NAME DynamicCliTest
+            COMMAND
+                ${Python3_EXECUTABLE}
+                "${CMAKE_CURRENT_SOURCE_DIR}/../scripts/test_dynamic_cli.py"
+                "$<TARGET_FILE:oroptima_reschedule>"
+        )
+    endif()
 
 endif()
