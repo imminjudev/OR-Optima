@@ -35,6 +35,7 @@ add_library(oroptima_core STATIC
     src/scheduler/EventProcessor.cpp
     src/scheduler/EventDrivenScheduler.cpp
     src/simulation/DurationSampler.cpp
+    src/simulation/ScheduleExecutionSimulator.cpp
 )
 
 target_include_directories(oroptima_core PUBLIC
@@ -285,6 +286,14 @@ if(BUILD_TESTING)
         duration_sampler_test
         tests/DurationSamplerTest.cpp
         DurationSamplerTest
+    )
+
+    # Schedule Execution Simulator Test
+
+    add_oroptima_test(
+        schedule_execution_simulator_test
+        tests/ScheduleExecutionSimulatorTest.cpp
+        ScheduleExecutionSimulatorTest
     )
 
     # Dynamic CLI integration test
