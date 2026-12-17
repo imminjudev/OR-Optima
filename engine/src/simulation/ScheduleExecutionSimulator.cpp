@@ -118,14 +118,17 @@ std::optional<TimeWindow> findSlot(
     WideMinute latestEnd = problem.horizonMinutes;
 
     const auto applyWindow = [&](const TimeWindow& window) {
-        start = std::max(start, WideMinute{window.start});
+        start = std::max(
+            start, WideMinute{window.start}
+        );
 
         latestEnd = std::min(
             latestEnd, WideMinute{window.end}
         );
     };
 
-    const auto& room = *resources.rooms.at(planned.roomId);
+    const auto& room =
+        *resources.rooms.at(planned.roomId);
 
     applyWindow(room.availability);
 
@@ -167,7 +170,8 @@ std::optional<TimeWindow> findSlot(
     );
 
     for (const auto& id : planned.nurseIds) {
-        const auto& nurse = *resources.nurses.at(id);
+        const auto& nurse =
+            *resources.nurses.at(id);
 
         bindStaff(
             nurse.availability,
@@ -178,7 +182,9 @@ std::optional<TimeWindow> findSlot(
 
     // 이동형 장비의 이전 점유 종료시간
     for (const auto& id : planned.equipmentIds) {
-        applyWindow(resources.equipment.at(id)->availability);
+        applyWindow(
+            resources.equipment.at(id)->availability
+        );
 
         if (const auto it = state.equipmentEnds.find(id);
             it != state.equipmentEnds.end()) {
@@ -257,7 +263,10 @@ void reserveExecuted(
     const ResourceIndex& resources,
     ExecutionState& state
 ) {
-    const TimeWindow slot{entry.start, entry.end};
+    const TimeWindow slot{
+        entry.start,
+        entry.end
+    };
 
     state.roomEnds[entry.roomId] = entry.end;
 
@@ -297,7 +306,8 @@ void recordDelay(
         metrics.totalStartDelayMinutes += startDelay;
 
         metrics.maxStartDelayMinutes = std::max(
-            metrics.maxStartDelayMinutes, startDelay
+            metrics.maxStartDelayMinutes,
+            startDelay
         );
     }
 
@@ -307,7 +317,8 @@ void recordDelay(
         metrics.totalFinishDelayMinutes += finishDelay;
 
         metrics.maxFinishDelayMinutes = std::max(
-            metrics.maxFinishDelayMinutes, finishDelay
+            metrics.maxFinishDelayMinutes,
+            finishDelay
         );
     } else if (finishDelay < 0) {
         ++metrics.earlyFinishes;
@@ -324,16 +335,25 @@ ExecutionResult ScheduleExecutionSimulator::simulate(
     ObjectiveEvaluator evaluator;
 
     // 초기 일정 자체가 유효한지 먼저 검증한다.
-    (void)evaluator.evaluate(problem, plannedSchedule);
+    (void)evaluator.evaluate(
+        problem,
+        plannedSchedule
+    );
 
     ExecutionResult result;
 
-    result.realizedProblem = realizeProblem(problem, scenario);
+    result.realizedProblem = realizeProblem(
+        problem,
+        scenario
+    );
+
     result.actualSchedule.instanceId = problem.id;
 
     const auto& realized = result.realizedProblem;
 
-    const auto surgeries = makeIndex(realized.surgeries);
+    const auto surgeries = makeIndex(
+        realized.surgeries
+    );
 
     const ResourceIndex resources{
         makeIndex(realized.rooms),
@@ -347,7 +367,8 @@ ExecutionResult ScheduleExecutionSimulator::simulate(
     auto ordered = plannedSchedule.entries;
 
     std::sort(
-        ordered.begin(), ordered.end(),
+        ordered.begin(),
+        ordered.end(),
         [](const ScheduleEntry& a, const ScheduleEntry& b) {
             return std::tie(a.start, a.roomId, a.surgeryId) <
                    std::tie(b.start, b.roomId, b.surgeryId);
@@ -364,7 +385,9 @@ ExecutionResult ScheduleExecutionSimulator::simulate(
 
     for (const auto& surgery : problem.surgeries) {
         if (!plannedIds.contains(surgery.id)) {
-            result.initiallyUnassignedSurgeryIds.push_back(surgery.id);
+            result.initiallyUnassignedSurgeryIds.push_back(
+                surgery.id
+            );
         }
     }
 
@@ -383,12 +406,20 @@ ExecutionResult ScheduleExecutionSimulator::simulate(
         }
 
         const auto slot = findSlot(
-            realized, planned, duration, resources, state
+            realized,
+            planned,
+            duration,
+            resources,
+            state
         );
 
         if (!slot) {
-            result.cancelledSurgeryIds.push_back(planned.surgeryId);
+            result.cancelledSurgeryIds.push_back(
+                planned.surgeryId
+            );
+
             ++metrics.cancelledSurgeries;
+
             continue;
         }
 
@@ -397,9 +428,17 @@ ExecutionResult ScheduleExecutionSimulator::simulate(
         actual.start = slot->start;
         actual.end = slot->end;
 
-        reserveExecuted(actual, resources, state);
+        reserveExecuted(
+            actual,
+            resources,
+            state
+        );
 
-        recordDelay(metrics, planned, actual);
+        recordDelay(
+            metrics,
+            planned,
+            actual
+        );
 
         result.actualSchedule.entries.push_back(actual);
 
@@ -408,7 +447,8 @@ ExecutionResult ScheduleExecutionSimulator::simulate(
 
     // 실제 발생한 수술시간을 기준으로 제약조건과 비용을 평가한다.
     result.operational = evaluator.evaluate(
-        realized, result.actualSchedule
+        realized,
+        result.actualSchedule
     );
 
     return result;
