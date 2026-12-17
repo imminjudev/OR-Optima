@@ -3,6 +3,7 @@ package com.oroptima.backend.exception;
 import com.oroptima.backend.controller.SchedulingController;
 import com.oroptima.backend.controller.HistoryController;
 import com.oroptima.backend.controller.SimulationController;
+import com.oroptima.backend.controller.DynamicRescheduleController;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -13,7 +14,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 
 import org.springframework.web.bind.MethodArgumentNotValidException;
-
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -28,7 +28,9 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 
                 HistoryController.class,
 
-                SimulationController.class
+                SimulationController.class,
+
+                DynamicRescheduleController.class
         }
 )
 public class SchedulingExceptionHandler {
@@ -57,7 +59,9 @@ public class SchedulingExceptionHandler {
                 .orElse("Invalid request");
 
         return error(
+
                 HttpStatus.BAD_REQUEST,
+
                 message
         );
     }
