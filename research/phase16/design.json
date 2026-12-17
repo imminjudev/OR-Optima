@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "study": "OR-Optima Phase 16",
+
+  "scales": [
+    {
+      "name": "tiny",
+      "surgeries": 5,
+      "rooms": 2,
+      "surgeons": 3,
+      "nurses": 6,
+      "mobilePerType": 1
+    },
+    {
+      "name": "small",
+      "surgeries": 10,
+      "rooms": 3,
+      "surgeons": 6,
+      "nurses": 9,
+      "mobilePerType": 2
+    },
+    {
+      "name": "medium",
+      "surgeries": 30,
+      "rooms": 8,
+      "surgeons": 18,
+      "nurses": 24,
+      "mobilePerType": 4
+    },
+    {
+      "name": "large",
+      "surgeries": 60,
+      "rooms": 16,
+      "surgeons": 33,
+      "nurses": 48,
+      "mobilePerType": 8
+    }
+  ],
+
+  "profiles": {
+    "pilot": {
+      "scales": ["small", "medium"],
+      "datasetSeeds": [1001, 1002],
+      "emergencyPercentages": [0, 30],
+      "candidateBudget": 20,
+      "solverSeeds": [2001, 2002],
+      "exactTimeLimitSeconds": 10
+    },
+
+    "full": {
+      "scales": ["tiny", "small", "medium", "large"],
+      "datasetSeeds": [
+        1001, 1002, 1003, 1004, 1005,
+        1006, 1007, 1008, 1009, 1010
+      ],
+      "emergencyPercentages": [0, 10, 30],
+      "candidateBudget": 200,
+      "solverSeeds": [2001, 2002, 2003],
+      "exactTimeLimitSeconds": 60
+    }
+  },
+
+  "arrivalPolicy": {
+    "electiveRelease": 480,
+    "emergencyArrivalMin": 480,
+    "emergencyArrivalMax": 960,
+    "assignment": "sha256-ranked-nested-v1"
+  },
+
+  "benchmark": {
+    "algorithms": [
+      "fifo",
+      "spt",
+      "priority",
+      "greedy",
+      "sa",
+      "ga",
+      "ga-ls",
+      "cp-sat"
+    ],
+    "exactMaxSurgeries": 10,
+    "exactDatasetSeeds": [1001, 1002, 1003],
+    "exactWorkers": 1
+  },
+
+  "robustness": {
+    "algorithms": ["sa", "robust-sa"],
+    "trainingScenarioCount": 32,
+    "trainingScenarioSeeds": [3001, 3002, 3003],
+    "evaluationTrials": 256,
+    "evaluationSeed": 4001,
+    "cvLevels": [0.0, 0.1, 0.2, 0.35],
+    "robustnessWeight": 0.5,
+    "tailWeight": 0.25,
+    "tailFraction": 0.1
+  },
+
+  "dynamic": {
+    "stabilityWeights": [0, 1, 10, 100],
+    "delayMinutes": [10, 30, 60]
+  }
+}
