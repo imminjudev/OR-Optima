@@ -49,6 +49,16 @@ public:
         model::Minute currentTime,
         const RescheduleConfig& config = {}
     ) const;
+
+    // 기준 일정과 실행 가능한 초기 일정을 분리한다.
+    [[nodiscard]]
+    RescheduleResult reschedule(
+        const model::ProblemInstance& problem,
+        const model::Schedule& baseline,
+        const model::Schedule& seedSchedule,
+        model::Minute currentTime,
+        const RescheduleConfig& config = {}
+    ) const;
 };
 
 } // namespace oroptima::scheduler

@@ -33,6 +33,7 @@ add_library(oroptima_core STATIC
     src/scheduler/StabilityEvaluator.cpp
     src/scheduler/DynamicRescheduler.cpp
     src/scheduler/EventProcessor.cpp
+    src/scheduler/EventDrivenScheduler.cpp
 )
 
 target_include_directories(oroptima_core PUBLIC
@@ -255,6 +256,14 @@ if(BUILD_TESTING)
         event_processor_test
         tests/EventProcessorTest.cpp
         EventProcessorTest
+    )
+
+    # Event-driven Scheduler Test
+
+    add_oroptima_test(
+        event_driven_scheduler_test
+        tests/EventDrivenSchedulerTest.cpp
+        EventDrivenSchedulerTest
     )
 
 endif()

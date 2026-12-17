@@ -202,6 +202,18 @@ RescheduleResult DynamicRescheduler::reschedule(
     Minute currentTime,
     const RescheduleConfig& config
 ) const {
+    return reschedule(
+        p, baseline, baseline, currentTime, config
+    );
+}
+
+RescheduleResult DynamicRescheduler::reschedule(
+    const ProblemInstance& p,
+    const Schedule& baseline,
+    const Schedule& seedSchedule,
+    Minute currentTime,
+    const RescheduleConfig& config
+) const {
     if (
         currentTime < 0 ||
         currentTime > p.horizonMinutes ||
@@ -246,9 +258,9 @@ RescheduleResult DynamicRescheduler::reschedule(
         return c;
     };
 
-    // 기존 일정도 후보로 보존한다.
-    // 현재 단계에서는 baseline이 새 문제에서도 유효해야 한다.
-    auto best = evaluate(makeBaseline(p, baseline));
+    // 실행 가능한 초기 일정을 첫 번째 후보로 사용한다.
+    // 안정성은 별도로 이벤트 발생 전 baseline과 비교한다.
+    auto best = evaluate(makeBaseline(p, seedSchedule));
 
     RescheduleResult result;
 
@@ -258,10 +270,20 @@ RescheduleResult DynamicRescheduler::reschedule(
         index.emplace(s.id, &s);
     }
 
+    // 이 인터페이스는 기존 수술이 유지되는 이벤트를 지원한다.
+    for (const auto& entry : baseline.entries) {
+        if (!index.contains(entry.surgeryId)) {
+            throw std::invalid_argument(
+                "Baseline surgery missing from problem: " +
+                entry.surgeryId
+            );
+        }
+    }
+
     std::vector<ScheduleEntry> frozen;
     std::vector<const ScheduleEntry*> future;
 
-    for (const auto& entry : baseline.entries) {
+    for (const auto& entry : seedSchedule.entries) {
         if (entry.start < currentTime) {
             frozen.push_back(entry);
         } else {
@@ -323,10 +345,10 @@ RescheduleResult DynamicRescheduler::reschedule(
 
     record();
 
-    // 기존 일정 전체를 유지하고 빈 시간에 미배정 수술만 삽입한다.
+    // 초기 일정 전체를 유지하고 빈 시간에 미배정 수술만 삽입한다.
     if (available() && !missing.empty()) {
         consider(evaluate(decoder.decodeRemaining(
-            p, missing, baseline.entries, currentTime
+            p, missing, seedSchedule.entries, currentTime
         )));
     }
 
