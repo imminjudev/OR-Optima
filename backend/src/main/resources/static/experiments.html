@@ -9,73 +9,28 @@
 
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/experiments.css">
+
+    <script src="/js/layout.js" defer></script>
     <script src="/js/experiments.js" defer></script>
 </head>
 
-<body>
+<body data-page="experiments">
 
 <div class="app">
 
-    <aside class="sidebar">
-
-        <a href="/" class="brand">
-
-            <span class="brand-icon">OR</span>
-
-            <div>
-                <strong>OR-Optima</strong>
-                <small>Operating Room Optimization</small>
-            </div>
-
-        </a>
-
-        <nav class="navigation">
-
-            <span class="nav-label">WORKSPACE</span>
-
-            <a href="/">Dashboard</a>
-
-            <a href="/scheduling.html">Scheduling</a>
-
-            <a href="/results.html">Results</a>
-
-            <a href="/experiments.html"
-               class="active"
-               aria-current="page">
-                Experiments
-            </a>
-
-            <a href="/#algorithms">Algorithms</a>
-
-            <a href="/#system">System Status</a>
-
-        </nav>
-
-        <div class="sidebar-footer">
-            <span>Research Edition</span>
-        </div>
-
-    </aside>
+    <aside id="app-sidebar" class="sidebar"></aside>
 
     <main class="main">
 
-        <header class="topbar">
-
-            <div class="breadcrumb">
-                OR-Optima <span>/</span> Experiments
-            </div>
-
-        </header>
+        <header id="app-topbar" class="topbar"></header>
 
         <div class="content experiments-page">
 
             <div class="page-heading">
-
                 <div>
                     <h1>Experiment History</h1>
                     <p>실험 이력 관리 및 알고리즘 비교 분석</p>
                 </div>
-
             </div>
 
             <!-- Filters -->
@@ -86,8 +41,7 @@
                     <h2>실험 검색</h2>
                 </div>
 
-                <form id="filter-form"
-                      class="filter-form">
+                <form id="filter-form" class="filter-form">
 
                     <div class="filter-field">
 
@@ -123,9 +77,7 @@
 
                     <div class="filter-field">
 
-                        <label for="status-filter">
-                            Status
-                        </label>
+                        <label for="status-filter">Status</label>
 
                         <select id="status-filter">
                             <option value="">전체</option>
@@ -252,10 +204,8 @@
 
                     <p id="selection-message"
                        class="muted">
-
                         동일한 입력 데이터로 완료된
                         실험을 2개 이상 선택하세요.
-
                     </p>
 
                     <div class="action-row">
@@ -294,7 +244,6 @@
 
                         <div>
                             <h2>Comparison Summary</h2>
-
                             <p id="comparison-problem"
                                class="muted">—</p>
                         </div>
@@ -310,38 +259,27 @@
                     <div class="comparison-summary">
 
                         <article class="comparison-card">
-
                             <span>비교 실험</span>
-
                             <strong id="comparison-count">—</strong>
-
                         </article>
 
                         <article class="comparison-card best-card">
-
                             <span>Best Observed Objective</span>
-
                             <strong id="best-observed">—</strong>
-
                             <small>선택한 실험 중 최선값</small>
-
                         </article>
 
                         <article class="comparison-card">
-
                             <span>Proven Optimal Objective</span>
-
                             <strong id="proven-optimal">—</strong>
-
                             <small>최적성이 증명된 목적함수</small>
-
                         </article>
 
                     </div>
 
                 </section>
 
-                <!-- Comparison graph -->
+                <!-- Performance chart -->
 
                 <section class="panel">
 
@@ -383,8 +321,7 @@
 
                     <div class="experiment-body">
 
-                        <p id="chart-description"
-                           class="muted"></p>
+                        <p id="chart-description" class="muted"></p>
 
                         <div id="comparison-chart"
                              class="comparison-chart">
@@ -394,7 +331,7 @@
 
                 </section>
 
-                <!-- Comparison table -->
+                <!-- Detailed comparison -->
 
                 <section class="panel">
 
@@ -431,8 +368,7 @@
 
                             </thead>
 
-                            <tbody id="comparison-table">
-                            </tbody>
+                            <tbody id="comparison-table"></tbody>
 
                         </table>
 
@@ -453,9 +389,7 @@
 
             </div>
 
-            <footer class="footer">
-                OR-Optima · Synthetic Data Research System
-            </footer>
+            <footer id="app-footer" class="footer"></footer>
 
         </div>
 

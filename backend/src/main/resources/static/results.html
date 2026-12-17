@@ -9,59 +9,20 @@
 
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/results.css">
+
+    <script src="/js/layout.js" defer></script>
     <script src="/js/results.js" defer></script>
 </head>
 
-<body>
+<body data-page="results">
 
 <div class="app">
 
-    <aside class="sidebar">
-
-        <a href="/" class="brand">
-            <span class="brand-icon">OR</span>
-
-            <div>
-                <strong>OR-Optima</strong>
-                <small>Operating Room Optimization</small>
-            </div>
-        </a>
-
-        <nav class="navigation">
-
-            <span class="nav-label">WORKSPACE</span>
-
-            <a href="/">Dashboard</a>
-
-            <a href="/scheduling.html">Scheduling</a>
-
-            <a href="/results.html"
-               class="active"
-               aria-current="page">
-                Results
-            </a>
-
-            <a href="/#experiments">Experiments</a>
-
-            <a href="/#algorithms">Algorithms</a>
-
-            <a href="/#system">System Status</a>
-
-        </nav>
-
-        <div class="sidebar-footer">
-            <span>Research Edition</span>
-        </div>
-
-    </aside>
+    <aside id="app-sidebar" class="sidebar"></aside>
 
     <main class="main">
 
-        <header class="topbar">
-            <div class="breadcrumb">
-                OR-Optima <span>/</span> Results
-            </div>
-        </header>
+        <header id="app-topbar" class="topbar"></header>
 
         <div class="content results-page">
 
@@ -137,9 +98,7 @@
 
                     <div>
                         <h2 id="summary-problem">—</h2>
-
-                        <p id="summary-job"
-                           class="muted">—</p>
+                        <p id="summary-job" class="muted">—</p>
                     </div>
 
                     <span id="summary-status"
@@ -227,15 +186,12 @@
 
                         </div>
 
-                        <p id="gantt-message"
-                           class="muted"></p>
+                        <p id="gantt-message" class="muted"></p>
 
                         <div id="surgery-detail"
                              class="surgery-detail"
                              aria-live="polite">
-
                             수술을 선택하면 상세 자원이 표시됩니다.
-
                         </div>
 
                     </div>
@@ -280,8 +236,7 @@
                             브라우저가 Canvas를 지원하지 않습니다.
                         </canvas>
 
-                        <p id="trace-message"
-                           class="muted"></p>
+                        <p id="trace-message" class="muted"></p>
 
                     </div>
 
@@ -300,6 +255,7 @@
                         <table>
 
                             <thead>
+
                                 <tr>
                                     <th>수술 ID</th>
                                     <th>수술 종류</th>
@@ -310,10 +266,10 @@
                                     <th>소요시간</th>
                                     <th>담당 의사</th>
                                 </tr>
+
                             </thead>
 
-                            <tbody id="schedule-table">
-                            </tbody>
+                            <tbody id="schedule-table"></tbody>
 
                         </table>
 
@@ -342,9 +298,7 @@
 
             </div>
 
-            <footer class="footer">
-                OR-Optima · Synthetic Data Research System
-            </footer>
+            <footer id="app-footer" class="footer"></footer>
 
         </div>
 

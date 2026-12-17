@@ -10,51 +10,19 @@
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/scheduling.css">
 
+    <script src="/js/layout.js" defer></script>
     <script src="/js/scheduling.js" defer></script>
 </head>
 
-<body>
+<body data-page="scheduling">
 
 <div class="app">
 
-    <aside class="sidebar">
-
-        <a href="/" class="brand">
-            <span class="brand-icon">OR</span>
-            <div>
-                <strong>OR-Optima</strong>
-                <small>Operating Room Optimization</small>
-            </div>
-        </a>
-
-        <nav class="navigation">
-            <span class="nav-label">WORKSPACE</span>
-
-            <a href="/">Dashboard</a>
-
-            <a href="/scheduling.html" class="active"
-               aria-current="page">
-                Scheduling
-            </a>
-
-            <a href="/#experiments">Experiments</a>
-            <a href="/#algorithms">Algorithms</a>
-            <a href="/#system">System Status</a>
-        </nav>
-
-        <div class="sidebar-footer">
-            <span>Research Edition</span>
-        </div>
-
-    </aside>
+    <aside id="app-sidebar" class="sidebar"></aside>
 
     <main class="main">
 
-        <header class="topbar">
-            <div class="breadcrumb">
-                OR-Optima <span>/</span> Scheduling
-            </div>
-        </header>
+        <header id="app-topbar" class="topbar"></header>
 
         <div class="content scheduling-page">
 
@@ -72,6 +40,7 @@
                     <div class="workspace-grid">
 
                         <!-- Dataset -->
+
                         <section class="panel">
 
                             <div class="panel-header">
@@ -87,6 +56,7 @@
                                     </label>
 
                                     <div class="input-row">
+
                                         <input id="dataset-file"
                                                type="file"
                                                accept=".json,application/json">
@@ -96,6 +66,7 @@
                                                 type="button">
                                             불러오기
                                         </button>
+
                                     </div>
 
                                 </div>
@@ -124,9 +95,7 @@
                                         </button>
 
                                         <span id="dataset-page"
-                                              class="muted">
-                                            —
-                                        </span>
+                                              class="muted">—</span>
 
                                         <button id="next-page"
                                                 class="button secondary"
@@ -203,7 +172,8 @@
 
                         </section>
 
-                        <!-- Configuration -->
+                        <!-- Solver configuration -->
+
                         <section class="panel">
 
                             <div class="panel-header">
@@ -213,7 +183,10 @@
                             <div class="panel-body">
 
                                 <div class="field">
-                                    <label for="algorithm">Algorithm</label>
+
+                                    <label for="algorithm">
+                                        Algorithm
+                                    </label>
 
                                     <select id="algorithm" required>
                                         <option value="">
@@ -223,15 +196,14 @@
 
                                     <small id="algorithm-description"
                                            class="muted"></small>
+
                                 </div>
 
                                 <div class="parameter-grid">
 
                                     <div class="field">
 
-                                        <label for="budget">
-                                            Budget
-                                        </label>
+                                        <label for="budget">Budget</label>
 
                                         <input id="budget"
                                                type="number"
@@ -300,7 +272,8 @@
                                 </div>
 
                                 <div id="solver-note"
-                                     class="configuration-note"></div>
+                                     class="configuration-note">
+                                </div>
 
                                 <p id="form-message"
                                    class="message"
@@ -323,10 +296,12 @@
 
             </form>
 
-            <!-- Job monitor -->
+            <!-- Job Monitor -->
+
             <section class="panel">
 
                 <div class="panel-header">
+
                     <h2>Job Monitor</h2>
 
                     <span id="job-status"
@@ -390,6 +365,13 @@
                             결과 JSON 다운로드
                         </button>
 
+                        <a id="view-job-result"
+                           href="/results.html"
+                           class="button"
+                           hidden>
+                            실험 상세 보기
+                        </a>
+
                     </div>
 
                 </div>
@@ -397,13 +379,18 @@
             </section>
 
             <!-- Optimization result -->
-            <section id="result-panel" class="panel" hidden>
+
+            <section id="result-panel"
+                     class="panel"
+                     hidden>
 
                 <div class="panel-header">
+
                     <h2>Optimization Result</h2>
 
                     <span id="verified-status"
                           class="badge neutral">—</span>
+
                 </div>
 
                 <div class="panel-body">
@@ -457,9 +444,7 @@
 
             </section>
 
-            <footer class="footer">
-                OR-Optima · Synthetic Data Research System
-            </footer>
+            <footer id="app-footer" class="footer"></footer>
 
         </div>
 
