@@ -1,0 +1,252 @@
+[hidden] {
+    display: none !important;
+}
+
+.robustness-page .page-heading {
+    margin-bottom: 24px;
+}
+
+.lab-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.lab-body {
+    padding: 24px;
+}
+
+.lab-body fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.lab-body label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.lab-body input,
+.lab-body select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    min-height: 42px;
+    margin: 8px 0 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.lab-body input:focus,
+.lab-body select:focus {
+    outline: 2px solid #99e0d7;
+}
+
+.lab-body fieldset:disabled {
+    opacity: 0.55;
+}
+
+.inline-field {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.inline-field input {
+    flex: 1;
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+}
+
+.field-grid.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.subheading {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+}
+
+.button.full {
+    width: 100%;
+}
+
+.button.secondary {
+    display: inline-block;
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid #cbd5e1;
+}
+
+.button.secondary:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+.lab-message {
+    color: var(--muted);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.lab-message:empty {
+    display: none;
+}
+
+.lab-message.error {
+    color: var(--danger);
+}
+
+.lab-message.success {
+    color: var(--success);
+}
+
+.source-box {
+    margin-bottom: 20px;
+    padding: 16px;
+    border: 1px solid #b5e0d9;
+    border-radius: 8px;
+    background: var(--primary-light);
+    overflow-wrap: anywhere;
+}
+
+.source-box p {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.text-link {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.result-heading h2 {
+    font-size: 24px;
+}
+
+/* Histogram */
+
+.histogram {
+    height: 220px;
+    border-bottom: 1px solid #94a3b8;
+    display: flex;
+    align-items: end;
+    gap: 5px;
+    padding: 12px 4px 0;
+}
+
+.histogram-bar {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    height: 100%;
+    gap: 4px;
+    text-align: center;
+}
+
+.histogram-bar span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.histogram-fill {
+    background: #0d9488;
+    border-radius: 4px 4px 0 0;
+    flex-shrink: 0;
+}
+
+.axis {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 0 18px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+details summary {
+    cursor: pointer;
+    color: var(--primary);
+}
+
+/* Risk probability */
+
+.risk-row {
+    margin-bottom: 20px;
+}
+
+.risk-row:last-child {
+    margin-bottom: 0;
+}
+
+.risk-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.risk-track {
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.risk-fill {
+    height: 100%;
+    background: #e17b38;
+}
+
+.risk-fill.good {
+    background: #0d9488;
+}
+
+/* History */
+
+.history-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 16px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+
+    .lab-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .lab-body {
+        padding: 16px;
+    }
+
+    .field-grid.three {
+        grid-template-columns: 1fr;
+    }
+
+    .robustness-page .page-heading {
+        align-items: start;
+        flex-wrap: wrap;
+    }
+}

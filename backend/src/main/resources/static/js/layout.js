@@ -5,17 +5,57 @@
     const page = document.body.dataset.page;
 
     const pages = [
-        { key: "dashboard", label: "Dashboard", url: "/" },
-        { key: "scheduling", label: "Scheduling", url: "/scheduling.html" },
-        { key: "results", label: "Results", url: "/results.html" },
-        { key: "experiments", label: "Experiments", url: "/experiments.html" },
-        { key: "algorithms", label: "Algorithms", url: "/#algorithms" },
-        { key: "system", label: "System Status", url: "/#system" }
+
+        {
+            key: "dashboard",
+            label: "Dashboard",
+            url: "/"
+        },
+
+        {
+            key: "scheduling",
+            label: "Scheduling",
+            url: "/scheduling.html"
+        },
+
+        {
+            key: "results",
+            label: "Results",
+            url: "/results.html"
+        },
+
+        {
+            key: "experiments",
+            label: "Experiments",
+            url: "/experiments.html"
+        },
+
+        {
+            key: "robustness",
+            label: "Robustness",
+            url: "/robustness.html"
+        },
+
+        {
+            key: "algorithms",
+            label: "Algorithms",
+            url: "/#algorithms"
+        },
+
+        {
+            key: "system",
+            label: "System Status",
+            url: "/#system"
+        }
     ];
 
     const $ = id => document.getElementById(id);
 
-    function createElement(tag, className = "", text = "") {
+    function createElement(
+        tag,
+        className = "",
+        text = ""
+    ) {
 
         const element = document.createElement(tag);
 
@@ -26,9 +66,7 @@
         return element;
     }
 
-    // ========================================
     // Common sidebar
-    // ========================================
 
     function renderSidebar() {
 
@@ -41,6 +79,7 @@
         const brandText = document.createElement("div");
 
         brandText.append(
+
             createElement("strong", "", "OR-Optima"),
 
             createElement(
@@ -51,7 +90,9 @@
         );
 
         brand.append(
+
             createElement("span", "brand-icon", "OR"),
+
             brandText
         );
 
@@ -125,9 +166,7 @@
         updateActiveMenu();
     }
 
-    // ========================================
     // Active page
-    // ========================================
 
     function updateActiveMenu() {
 
@@ -169,6 +208,7 @@
                             || activePage === "system"
 
                             ? "location"
+
                             : "page"
                     );
 
@@ -181,9 +221,7 @@
             });
     }
 
-    // ========================================
     // Common topbar
-    // ========================================
 
     function renderTopbar() {
 
@@ -228,9 +266,7 @@
         }
     }
 
-    // ========================================
     // Common footer
-    // ========================================
 
     function renderFooter() {
 
@@ -238,9 +274,7 @@
             "OR-Optima · Synthetic Data Research System";
     }
 
-    // ========================================
     // Scheduling result navigation
-    // ========================================
 
     function initializeResultLink() {
 
@@ -265,7 +299,9 @@
                 jobStatus.textContent.trim();
 
             const finished =
+
                 status === "COMPLETED"
+
                 || status === "FAILED";
 
             const validId =
@@ -301,9 +337,7 @@
         updateLink();
     }
 
-    // ========================================
     // Initialization
-    // ========================================
 
     renderSidebar();
 

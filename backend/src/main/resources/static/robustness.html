@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>OR-Optima | Robustness</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/robustness.css">
+
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/robustness.js" defer></script>
+</head>
+
+<body data-page="robustness">
+
+<div class="app">
+
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <main class="main">
+
+        <header id="app-topbar" class="topbar"></header>
+
+        <div class="content robustness-page">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Robustness Lab</h1>
+                    <p>수술시간 불확실성을 고려한 최적화와 독립 시나리오 평가</p>
+                </div>
+
+                <a href="/scheduling.html" class="button secondary">
+                    Scheduling
+                </a>
+
+            </div>
+
+            <div class="lab-grid">
+
+                <!-- Robust SA Training -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <h2>Robust SA 최적화</h2>
+                    </div>
+
+                    <form id="training-form" class="lab-body">
+
+                        <fieldset id="training-fields">
+
+                            <label for="dataset-picker">
+                                최근 저장 데이터셋
+                            </label>
+
+                            <select id="dataset-picker"></select>
+
+                            <label for="dataset-id">Dataset ID</label>
+
+                            <input id="dataset-id"
+                                   type="text"
+                                   inputmode="numeric"
+                                   pattern="[1-9][0-9]*"
+                                   required>
+
+                            <div class="field-grid">
+
+                                <label>
+                                    탐색 예산
+                                    <input id="budget" type="number"
+                                           min="1" max="100000"
+                                           step="1" value="100" required>
+                                </label>
+
+                                <label>
+                                    탐색 시드
+                                    <input id="search-seed" type="number"
+                                           min="0" max="2147483647"
+                                           step="1" value="42" required>
+                                </label>
+
+                                <label>
+                                    학습 시나리오 수
+                                    <input id="scenario-count" type="number"
+                                           min="1" max="4096"
+                                           step="1" value="32" required>
+                                </label>
+
+                                <label>
+                                    학습 시드
+                                    <input id="scenario-seed" type="number"
+                                           min="0" max="4294967295"
+                                           step="1" value="4242" required>
+                                </label>
+
+                                <label>
+                                    강건성 가중치
+                                    <input id="alpha" type="number"
+                                           min="0" max="1"
+                                           step="any" value="0.5" required>
+                                </label>
+
+                                <label>
+                                    꼬리 위험 가중치
+                                    <input id="beta" type="number"
+                                           min="0" max="1"
+                                           step="any" value="0.25" required>
+                                </label>
+
+                                <label>
+                                    꼬리 비율
+                                    <input id="tail" type="number"
+                                           min="0" max="1"
+                                           step="any" value="0.1" required>
+                                </label>
+
+                            </div>
+
+                            <p class="subheading">
+                                수술시간 변동계수 (CV)
+                            </p>
+
+                            <div class="field-grid three">
+
+                                <label>
+                                    일반외과
+                                    <input id="train-general" type="number"
+                                           min="0" step="any"
+                                           value="0.2" required>
+                                </label>
+
+                                <label>
+                                    정형외과
+                                    <input id="train-ortho" type="number"
+                                           min="0" step="any"
+                                           value="0.2" required>
+                                </label>
+
+                                <label>
+                                    심장외과
+                                    <input id="train-cardiac" type="number"
+                                           min="0" step="any"
+                                           value="0.2" required>
+                                </label>
+
+                            </div>
+
+                            <p id="workload" class="muted"></p>
+
+                            <button class="button full" type="submit">
+                                Robust SA 실행
+                            </button>
+
+                        </fieldset>
+
+                        <p id="training-message"
+                           class="lab-message" role="status"></p>
+
+                        <a id="training-link"
+                           class="button secondary" hidden>
+                            작업 상태 확인
+                        </a>
+
+                    </form>
+
+                </section>
+
+                <!-- Monte Carlo Evaluation -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <h2>몬테카를로 평가</h2>
+                    </div>
+
+                    <div class="lab-body">
+
+                        <form id="source-form">
+
+                            <fieldset id="source-fields">
+
+                                <label for="experiment-picker">
+                                    최근 완료 실험
+                                </label>
+
+                                <select id="experiment-picker"></select>
+
+                                <label for="experiment-id">
+                                    Experiment ID
+                                </label>
+
+                                <div class="inline-field">
+
+                                    <input id="experiment-id"
+                                           type="text"
+                                           inputmode="numeric"
+                                           pattern="[1-9][0-9]*"
+                                           required>
+
+                                    <button class="button secondary"
+                                            type="submit">
+                                        불러오기
+                                    </button>
+
+                                </div>
+
+                            </fieldset>
+
+                        </form>
+
+                        <p id="source-message"
+                           class="lab-message" role="status"></p>
+
+                        <div id="source-info" class="source-box" hidden>
+
+                            <strong id="source-name"></strong>
+
+                            <p id="source-training"></p>
+
+                            <a id="source-link" class="text-link">
+                                원본 일정 보기
+                            </a>
+
+                        </div>
+
+                        <form id="evaluation-form">
+
+                            <fieldset id="evaluation-fields" disabled>
+
+                                <div class="field-grid">
+
+                                    <label>
+                                        평가 시행 횟수
+
+                                        <input id="trials"
+                                               type="number"
+                                               min="1" max="4096"
+                                               step="1"
+                                               value="256" required>
+                                    </label>
+
+                                    <label>
+                                        평가 시드
+
+                                        <input id="eval-seed"
+                                               type="number"
+                                               min="0" max="4294967295"
+                                               step="1"
+                                               value="987654321" required>
+                                    </label>
+
+                                </div>
+
+                                <p class="subheading">
+                                    평가용 변동계수 (CV)
+                                </p>
+
+                                <div class="field-grid three">
+
+                                    <label>
+                                        일반외과
+
+                                        <input id="eval-general"
+                                               type="number"
+                                               min="0" step="any"
+                                               value="0.2" required>
+                                    </label>
+
+                                    <label>
+                                        정형외과
+
+                                        <input id="eval-ortho"
+                                               type="number"
+                                               min="0" step="any"
+                                               value="0.2" required>
+                                    </label>
+
+                                    <label>
+                                        심장외과
+
+                                        <input id="eval-cardiac"
+                                               type="number"
+                                               min="0" step="any"
+                                               value="0.2" required>
+                                    </label>
+
+                                </div>
+
+                                <button class="button full" type="submit">
+                                    평가 실행 및 저장
+                                </button>
+
+                            </fieldset>
+
+                        </form>
+
+                        <p id="evaluation-message"
+                           class="lab-message" role="status"></p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Analysis -->
+
+            <section id="analysis" hidden>
+
+                <div class="page-heading result-heading">
+
+                    <div>
+                        <h2>평가 결과</h2>
+                        <p id="result-caption"></p>
+                    </div>
+
+                    <button id="download-result"
+                            class="button secondary"
+                            type="button">
+                        JSON 다운로드
+                    </button>
+
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <span>계획 목적함수</span>
+                        <strong id="planned">—</strong>
+                    </article>
+
+                    <article class="stat-card accent">
+                        <span>평균 목적함수</span>
+                        <strong id="mean">—</strong>
+                        <small id="mean-delta"></small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>P95 목적함수</span>
+                        <strong id="p95">—</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>표본 표준편차</span>
+                        <strong id="std">—</strong>
+                    </article>
+
+                </div>
+
+                <div class="lab-grid">
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+                            <h2>목적함수 분포</h2>
+                            <span class="muted">낮을수록 좋음</span>
+                        </div>
+
+                        <div class="lab-body">
+
+                            <div id="histogram"
+                                 class="histogram"
+                                 aria-label="목적함수 빈도 분포">
+                            </div>
+
+                            <div class="axis">
+                                <span id="axis-min"></span>
+                                <span>목적함수</span>
+                                <span id="axis-max"></span>
+                            </div>
+
+                            <details>
+
+                                <summary>구간별 빈도</summary>
+
+                                <table>
+
+                                    <thead>
+                                        <tr>
+                                            <th>구간</th>
+                                            <th>시행 수</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="histogram-data"></tbody>
+
+                                </table>
+
+                            </details>
+
+                        </div>
+
+                    </section>
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+                            <h2>운영 위험도 및 완료 확률</h2>
+                        </div>
+
+                        <div id="risk-list" class="lab-body"></div>
+
+                    </section>
+
+                </div>
+
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <h2>시뮬레이션 통계</h2>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>지표</th>
+                                    <th>평균</th>
+                                    <th>표준편차</th>
+                                    <th>최솟값</th>
+                                    <th>P50</th>
+                                    <th>P95</th>
+                                    <th>최댓값</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="statistics"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- Evaluation History -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <h2>평가 이력</h2>
+
+                    <button id="refresh-history"
+                            class="button secondary"
+                            type="button">
+                        새로고침
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Simulation ID</th>
+                                <th>시행 수</th>
+                                <th>시드</th>
+                                <th>평균</th>
+                                <th>P95</th>
+                                <th>취소 확률</th>
+                                <th></th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="history-table">
+
+                            <tr>
+                                <td colspan="7" class="empty">
+                                    실험을 먼저 불러오세요.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="history-controls">
+
+                    <button id="previous-history"
+                            class="button secondary"
+                            type="button">
+                        이전
+                    </button>
+
+                    <span id="history-page" class="muted">—</span>
+
+                    <button id="next-history"
+                            class="button secondary"
+                            type="button">
+                        다음
+                    </button>
+
+                </div>
+
+            </section>
+
+            <footer id="app-footer" class="footer"></footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
