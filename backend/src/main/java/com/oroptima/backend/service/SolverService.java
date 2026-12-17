@@ -31,14 +31,22 @@ public class SolverService {
                     "greedy",
                     "sa",
                     "ga",
-                    "ga-ls"
+                    "ga-ls",
+                    "robust-sa"
             );
+
+    // 현재 C++ Robust SA의 기본 설정
+    private static final int ROBUST_SCENARIOS = 32;
+
+    private static final int ROBUST_SCENARIO_SEED = 4242;
 
     private final ObjectMapper mapper;
 
     private final Path projectRoot;
+
     private final Path cppExecutable;
     private final Path exactVerifier;
+
     private final Path pythonExecutable;
     private final Path exactScript;
 
@@ -82,7 +90,10 @@ public class SolverService {
         this.cppTimeoutSeconds = cppTimeoutSeconds;
     }
 
+    // ========================================
     // 알고리즘 실행 파일 확인
+    // ========================================
+
     public boolean isAvailable(String algorithm) {
 
         if (CPP_ALGORITHMS.contains(algorithm)) {
@@ -109,7 +120,10 @@ public class SolverService {
                 && isAvailable("cp-sat");
     }
 
-    // 통합 알고리즘 실행 메서드
+    // ========================================
+    // 통합 알고리즘 실행
+    // ========================================
+
     public ObjectNode solve(
             String problemJson,
             String algorithm,
@@ -139,14 +153,22 @@ public class SolverService {
         try {
 
             // 1. 입력 JSON 확인
-            JsonNode input = mapper.readTree(problemJson);
+            JsonNode input =
+                    mapper.readTree(problemJson);
 
             if (input == null
-                    || !input.path("schemaVersion").isIntegralNumber()
-                    || input.path("schemaVersion").asInt() != 1
-                    || !input.path("problem").isObject()
-                    || !input.path("problem").path("id").isTextual()
-                    || !input.path("problem").path("surgeries").isArray()) {
+                    || !input.path("schemaVersion")
+                            .isIntegralNumber()
+                    || input.path("schemaVersion")
+                            .asInt() != 1
+                    || !input.path("problem")
+                            .isObject()
+                    || !input.path("problem")
+                            .path("id")
+                            .isTextual()
+                    || !input.path("problem")
+                            .path("surgeries")
+                            .isArray()) {
 
                 throw new IllegalArgumentException(
                         "Invalid problem JSON"
@@ -154,21 +176,31 @@ public class SolverService {
             }
 
             String problemId =
-                    input.path("problem").path("id").asText();
+                    input.path("problem")
+                            .path("id")
+                            .asText();
 
             int totalSurgeries =
-                    input.path("problem").path("surgeries").size();
+                    input.path("problem")
+                            .path("surgeries")
+                            .size();
 
             // 2. 실행별 임시 디렉토리 생성
             workDir = Files.createTempDirectory(
                     "oroptima-solver-"
             );
 
-            Path inputFile = workDir.resolve("problem.json");
-            Path outputFile = workDir.resolve("result.json");
+            Path inputFile =
+                    workDir.resolve("problem.json");
 
-            Path stdoutFile = workDir.resolve("stdout.log");
-            Path stderrFile = workDir.resolve("stderr.log");
+            Path outputFile =
+                    workDir.resolve("result.json");
+
+            Path stdoutFile =
+                    workDir.resolve("stdout.log");
+
+            Path stderrFile =
+                    workDir.resolve("stderr.log");
 
             Files.writeString(
                     inputFile,
@@ -182,11 +214,14 @@ public class SolverService {
             if ("cp-sat".equals(algorithm)) {
 
                 exitCode = runProcess(
+
                         List.of(
                                 pythonExecutable.toString(),
+
                                 exactScript.toString(),
 
                                 inputFile.toString(),
+
                                 outputFile.toString(),
 
                                 "--time-limit",
@@ -200,13 +235,13 @@ public class SolverService {
                         ),
 
                         stdoutFile,
+
                         stderrFile,
 
                         timeLimitSeconds + 30
                 );
 
-                // CP-SAT의 종료 코드 2는
-                // 해를 반환하지 못한 경우에 사용된다.
+                // CP-SAT 종료 코드 2는 해를 반환하지 못한 경우
                 if (exitCode != 0 && exitCode != 2) {
 
                     throw processFailure(
@@ -218,9 +253,11 @@ public class SolverService {
             }
 
             // 4. C++ 스케줄러 실행
+            // robust-sa도 기존 CLI 인터페이스를 사용한다.
             else {
 
                 exitCode = runProcess(
+
                         List.of(
                                 cppExecutable.toString(),
 
@@ -236,6 +273,7 @@ public class SolverService {
                         ),
 
                         stdoutFile,
+
                         stderrFile,
 
                         cppTimeoutSeconds
@@ -287,7 +325,8 @@ public class SolverService {
                 );
             }
 
-            String status = result.path("status").asText();
+            String status =
+                    result.path("status").asText();
 
             boolean hasSolution =
                     "FEASIBLE".equals(status)
@@ -320,6 +359,17 @@ public class SolverService {
                     );
                 }
 
+                // Robust SA 전용 결과 검증
+                else if ("robust-sa".equals(algorithm)) {
+
+                    validateRobustResult(
+                            result,
+                            budget
+                    );
+
+                    result.put("verified", true);
+                }
+
                 else {
 
                     result.put("verified", true);
@@ -348,17 +398,15 @@ public class SolverService {
             result.put("hasSolution", hasSolution);
 
             return result;
-        }
 
-        catch (IOException exception) {
+        } catch (IOException exception) {
 
             throw new IllegalStateException(
                     "Solver file or process error",
                     exception
             );
-        }
 
-        catch (InterruptedException exception) {
+        } catch (InterruptedException exception) {
 
             Thread.currentThread().interrupt();
 
@@ -366,15 +414,162 @@ public class SolverService {
                     "Solver execution interrupted",
                     exception
             );
-        }
 
-        finally {
+        } finally {
 
             cleanup(workDir);
         }
     }
 
+    // ========================================
+    // Robust SA 결과 검증
+    // ========================================
+
+    private void validateRobustResult(
+            JsonNode result,
+            int budget
+    ) {
+
+        JsonNode robustObjective =
+                result.path("robustObjective");
+
+        JsonNode robustness =
+                result.path("robustness");
+
+        JsonNode evaluations =
+                result.path("candidateEvaluations");
+
+        JsonNode scenarioEvaluations =
+                result.path("scenarioEvaluations");
+
+        JsonNode trace =
+                result.path("trace");
+
+        if (!result.path("verified").asBoolean(false)
+                || !finiteNumber(robustObjective)
+                || !finiteNumber(result.path("objective"))
+                || !robustness.isObject()
+
+                || !evaluations.isIntegralNumber()
+                || !evaluations.canConvertToInt()
+                || evaluations.asInt() < 1
+                || evaluations.asInt() > budget
+
+                || !scenarioEvaluations.isIntegralNumber()
+                || !scenarioEvaluations.canConvertToLong()
+
+                || !"robust".equals(
+                        result.path("traceObjective").asText()
+                )
+
+                || !trace.isArray()
+                || trace.size() != evaluations.asInt()) {
+
+            throw new IllegalStateException(
+                    "Invalid robust solver result"
+            );
+        }
+
+        // 현재 기본 시나리오 설정 검증
+        if (robustness.path("scenarioCount").asInt(-1)
+                    != ROBUST_SCENARIOS
+
+                || robustness.path("scenarioSeed").asInt(-1)
+                    != ROBUST_SCENARIO_SEED
+
+                || scenarioEvaluations.asLong()
+                    != (long) evaluations.asInt() * ROBUST_SCENARIOS) {
+
+            throw new IllegalStateException(
+                    "Robust scenario configuration mismatch"
+            );
+        }
+
+        // 학습용 시나리오 분포 및 위험도 지표 확인
+        JsonNode training =
+                robustness.path("trainingObjective");
+
+        if (training.path("count").asInt(-1)
+                    != ROBUST_SCENARIOS
+
+                || !finiteNumber(training.path("mean"))
+                || !finiteNumber(training.path("sampleStdDev"))
+                || !finiteNumber(training.path("p95"))
+
+                || !finiteNumber(
+                        robustness.path("tailMeanObjective")
+                )
+
+                || !finiteNumber(
+                        robustness.path("riskAdjustedObjective")
+                )
+
+                || !finiteNumber(
+                        robustness.path("expectedCancelledSurgeries")
+                )
+
+                || !finiteNumber(
+                        robustness.path("expectedOvertimeMinutes")
+                )
+
+                || !validProbability(
+                        robustness.path("anyCancellationProbability")
+                )
+
+                || !validProbability(
+                        robustness.path(
+                                "anyUnassignedEmergencyProbability"
+                        )
+                )) {
+
+            throw new IllegalStateException(
+                    "Invalid robustness metrics"
+            );
+        }
+
+        // 최종 수렴 기록과 반환된 목적함수가 일치하는지 검사
+        JsonNode last =
+                trace.get(trace.size() - 1);
+
+        if (!finiteNumber(last.path("bestObjective"))
+
+                || !finiteNumber(
+                        last.path("bestNominalObjective")
+                )
+
+                || Double.compare(
+                        last.path("bestObjective").asDouble(),
+                        robustObjective.asDouble()
+                ) != 0
+
+                || Double.compare(
+                        last.path("bestNominalObjective").asDouble(),
+                        result.path("objective").asDouble()
+                ) != 0) {
+
+            throw new IllegalStateException(
+                    "Robust convergence result mismatch"
+            );
+        }
+    }
+
+    private boolean finiteNumber(JsonNode node) {
+
+        return node.isNumber()
+                && Double.isFinite(node.asDouble());
+    }
+
+    private boolean validProbability(JsonNode node) {
+
+        return finiteNumber(node)
+                && node.asDouble() >= 0.0
+                && node.asDouble() <= 1.0;
+    }
+
+    // ========================================
     // 프로세스 실행 및 시간 제한
+    // ========================================
+
     private int runProcess(
             List<String> command,
             Path stdoutFile,
@@ -388,20 +583,27 @@ public class SolverService {
         builder.directory(projectRoot.toFile());
 
         builder.redirectOutput(stdoutFile.toFile());
+
         builder.redirectError(stderrFile.toFile());
 
         // 솔버 프로세스에 DB 비밀번호를 전달하지 않는다.
-        builder.environment().remove("OROPTIMA_DB_PASSWORD");
-        builder.environment().remove("SPRING_DATASOURCE_PASSWORD");
+        builder.environment().remove(
+                "OROPTIMA_DB_PASSWORD"
+        );
+
+        builder.environment().remove(
+                "SPRING_DATASOURCE_PASSWORD"
+        );
 
         Process process = builder.start();
 
         try {
 
-            boolean finished = process.waitFor(
-                    timeoutSeconds,
-                    TimeUnit.SECONDS
-            );
+            boolean finished =
+                    process.waitFor(
+                            timeoutSeconds,
+                            TimeUnit.SECONDS
+                    );
 
             if (!finished) {
 
@@ -418,9 +620,8 @@ public class SolverService {
             }
 
             return process.exitValue();
-        }
 
-        finally {
+        } finally {
 
             if (process.isAlive()) {
 
@@ -429,7 +630,10 @@ public class SolverService {
         }
     }
 
+    // ========================================
     // CP-SAT 결과 교차 검증
+    // ========================================
+
     private void verifyExactSolution(
             Path inputFile,
             Path outputFile,
@@ -444,8 +648,8 @@ public class SolverService {
                 workDir.resolve("verification-error.log");
 
         int exitCode = runProcess(
-                List.of(
 
+                List.of(
                         exactVerifier.toString(),
 
                         inputFile.toString(),
@@ -454,7 +658,9 @@ public class SolverService {
                 ),
 
                 verificationFile,
+
                 errorFile,
+
                 30
         );
 
@@ -473,7 +679,8 @@ public class SolverService {
                 );
 
         if (verification == null
-                || !verification.path("verified").asBoolean(false)) {
+                || !verification.path("verified")
+                        .asBoolean(false)) {
 
             throw new IllegalStateException(
                     "CP-SAT result verification failed"
@@ -481,7 +688,8 @@ public class SolverService {
         }
 
         // 기존 C++ 평가 기준으로 성능 지표 통일
-        ObjectNode metrics = mapper.createObjectNode();
+        ObjectNode metrics =
+                mapper.createObjectNode();
 
         metrics.set(
                 "assignedSurgeries",
@@ -495,6 +703,7 @@ public class SolverService {
 
         metrics.put(
                 "totalSurgeries",
+
                 verification.path("assigned").asInt()
                         + verification.path("unassigned").asInt()
         );
@@ -541,33 +750,49 @@ public class SolverService {
         result.put("verified", true);
     }
 
+    // ========================================
+    // 기본 일정 결과 검증
+    // ========================================
+
     private void validateResult(
             JsonNode result,
             String problemId,
             int totalSurgeries
     ) {
 
-        JsonNode schedule = result.path("schedule");
+        JsonNode schedule =
+                result.path("schedule");
 
-        JsonNode entries = schedule.path("entries");
+        JsonNode entries =
+                schedule.path("entries");
 
-        JsonNode assigned = result.path("assigned");
+        JsonNode assigned =
+                result.path("assigned");
 
-        JsonNode unassigned = result.path("unassigned");
+        JsonNode unassigned =
+                result.path("unassigned");
 
         JsonNode unassignedIds =
                 result.path("unassignedSurgeryIds");
 
         if (!entries.isArray()
+
                 || !problemId.equals(
                         schedule.path("instanceId").asText()
                 )
+
                 || !result.path("objective").isNumber()
+
                 || !assigned.isIntegralNumber()
+
                 || !unassigned.isIntegralNumber()
+
                 || !unassignedIds.isArray()
+
                 || assigned.asInt() != entries.size()
+
                 || unassigned.asInt() != unassignedIds.size()
+
                 || assigned.asInt() + unassigned.asInt()
                     != totalSurgeries) {
 
@@ -576,6 +801,10 @@ public class SolverService {
             );
         }
     }
+
+    // ========================================
+    // 실행 설정 검증
+    // ========================================
 
     private void validateArguments(
             String algorithm,
@@ -586,6 +815,7 @@ public class SolverService {
     ) {
 
         if (algorithm == null
+
                 || (!CPP_ALGORITHMS.contains(algorithm)
                 && !"cp-sat".equals(algorithm))) {
 
@@ -624,6 +854,10 @@ public class SolverService {
         }
     }
 
+    // ========================================
+    // 프로세스 오류 처리
+    // ========================================
+
     private IllegalStateException processFailure(
             String algorithm,
             int exitCode,
@@ -632,11 +866,14 @@ public class SolverService {
 
         String message;
 
-        try (InputStream stream =
-                     Files.newInputStream(errorFile)) {
+        try (
+                InputStream stream =
+                        Files.newInputStream(errorFile)
+        ) {
 
             message = new String(
                     stream.readNBytes(8192),
+
                     StandardCharsets.UTF_8
             );
         }
@@ -650,9 +887,14 @@ public class SolverService {
         );
     }
 
+    // ========================================
+    // 임시 디렉토리 정리
+    // ========================================
+
     private void cleanup(Path workDir) {
 
         if (workDir == null) {
+
             return;
         }
 

@@ -8,7 +8,7 @@ public record SolveRequest(
 
         @NotBlank
         @Pattern(
-                regexp = "fifo|spt|priority|greedy|sa|ga|ga-ls|cp-sat",
+                regexp = "fifo|spt|priority|greedy|sa|ga|ga-ls|robust-sa|cp-sat",
                 message = "Unsupported algorithm"
         )
         String algorithm,

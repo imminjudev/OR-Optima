@@ -36,7 +36,9 @@ class SystemControllerTest {
                         get("/api/system/health")
                 )
 
-                .andExpect(status().isOk())
+                .andExpect(
+                        status().isOk()
+                )
 
                 .andExpect(
                         jsonPath("$.application")
@@ -71,15 +73,18 @@ class SystemControllerTest {
                         get("/api/system/algorithms")
                 )
 
-                .andExpect(status().isOk())
+                .andExpect(
+                        status().isOk()
+                )
 
                 .andExpect(
-                        jsonPath("$", hasSize(8))
+                        jsonPath("$", hasSize(9))
                 )
 
                 .andExpect(
                         jsonPath(
                                 "$[*].code",
+
                                 containsInAnyOrder(
                                         "fifo",
                                         "spt",
@@ -88,6 +93,7 @@ class SystemControllerTest {
                                         "sa",
                                         "ga",
                                         "ga-ls",
+                                        "robust-sa",
                                         "cp-sat"
                                 )
                         )
@@ -108,6 +114,8 @@ class SystemControllerTest {
                         get("/api/system/unknown")
                 )
 
-                .andExpect(status().isNotFound());
+                .andExpect(
+                        status().isNotFound()
+                );
     }
 }

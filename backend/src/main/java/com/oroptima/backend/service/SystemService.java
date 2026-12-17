@@ -14,9 +14,11 @@ import java.util.List;
 public class SystemService {
 
     private final String applicationName;
+
     private final String version;
 
     private final JdbcTemplate jdbcTemplate;
+
     private final SolverService solverService;
 
     public SystemService(
@@ -32,9 +34,11 @@ public class SystemService {
     ) {
 
         this.applicationName = applicationName;
+
         this.version = version;
 
         this.jdbcTemplate = jdbcTemplate;
+
         this.solverService = solverService;
     }
 
@@ -53,9 +57,13 @@ public class SystemService {
 
         return new HealthResponse(
                 applicationName,
+
                 status,
+
                 version,
+
                 engineIntegrated,
+
                 databaseIntegrated
         );
     }
@@ -64,10 +72,11 @@ public class SystemService {
 
         try {
 
-            Integer result = jdbcTemplate.queryForObject(
-                    "SELECT 1",
-                    Integer.class
-            );
+            Integer result =
+                    jdbcTemplate.queryForObject(
+                            "SELECT 1",
+                            Integer.class
+                    );
 
             return Integer.valueOf(1).equals(result);
 
@@ -86,9 +95,13 @@ public class SystemService {
 
         return new AlgorithmInfo(
                 code,
+
                 name,
+
                 category,
+
                 language,
+
                 solverService.isAvailable(code)
         );
     }
@@ -142,6 +155,13 @@ public class SystemService {
                 algorithm(
                         "ga-ls",
                         "Genetic Algorithm + Local Search",
+                        "METAHEURISTIC",
+                        "C++"
+                ),
+
+                algorithm(
+                        "robust-sa",
+                        "Robust Simulated Annealing",
                         "METAHEURISTIC",
                         "C++"
                 ),

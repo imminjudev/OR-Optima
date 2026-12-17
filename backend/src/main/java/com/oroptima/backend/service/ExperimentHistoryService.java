@@ -44,6 +44,7 @@ public class ExperimentHistoryService {
                     "sa",
                     "ga",
                     "ga-ls",
+                    "robust-sa",
                     "cp-sat"
             );
 
@@ -62,14 +63,18 @@ public class ExperimentHistoryService {
     ) {
 
         this.datasetRepository = datasetRepository;
+
         this.experimentRepository = experimentRepository;
+
         this.mapper = mapper;
     }
 
     // 1. 데이터셋 목록 조회
     public PageResponse<DatasetSummary> datasets(
             String problemId,
+
             int page,
+
             int size
     ) {
 
@@ -78,7 +83,6 @@ public class ExperimentHistoryService {
         return PageResponse.from(
 
                 datasetRepository.search(
-
                         problemId,
 
                         pagination(page, size)
@@ -94,7 +98,6 @@ public class ExperimentHistoryService {
 
                         .orElseThrow(
                                 () -> new ResponseStatusException(
-
                                         HttpStatus.NOT_FOUND,
 
                                         "Dataset not found: " + id
@@ -102,7 +105,6 @@ public class ExperimentHistoryService {
                         );
 
         return new DatasetDetail(
-
                 dataset.getId(),
 
                 dataset.getProblemId(),
@@ -117,7 +119,6 @@ public class ExperimentHistoryService {
 
     // 3. 실험 목록 조회
     public PageResponse<ExperimentSummary> experiments(
-
             String algorithm,
 
             ExperimentStatus status,
@@ -151,7 +152,6 @@ public class ExperimentHistoryService {
         return PageResponse.from(
 
                 experimentRepository.search(
-
                         algorithm,
 
                         status,
@@ -173,7 +173,6 @@ public class ExperimentHistoryService {
 
         ExperimentSummary summary =
                 new ExperimentSummary(
-
                         experiment.getId(),
 
                         experiment.getDataset().getId(),
@@ -198,7 +197,6 @@ public class ExperimentHistoryService {
                 );
 
         return new ExperimentDetail(
-
                 summary,
 
                 parseJson(
@@ -236,28 +234,26 @@ public class ExperimentHistoryService {
                     != ExperimentStatus.COMPLETED) {
 
                 throw new ResponseStatusException(
-
                         HttpStatus.CONFLICT,
 
-                        "Job is not completed: "
-                                + jobId
+                        "Job is not completed: " + jobId
                 );
             }
 
             JsonNode document = parseJson(
-
                     experiment.getDataset()
                             .getProblemJson()
             );
 
-            if (document == null || !document.isObject()) {
+            if (document == null
+                    || !document.isObject()) {
 
                 throw new IllegalStateException(
                         "Invalid stored problem document"
                 );
             }
 
-            // 첫 번째 실험을 비교 기준으로 사용
+            // 동일한 데이터셋인지 검사한다.
             if (referenceDocument == null) {
 
                 referenceDocument = document;
@@ -267,48 +263,51 @@ public class ExperimentHistoryService {
                         .getProblemId();
 
             } else if (
+
                     !referenceDocument.equals(document)
+
             ) {
 
                 throw new IllegalArgumentException(
-
                         "Experiments have different problem data"
                 );
             }
 
-            JsonNode result = parseJson(
-                    experiment.getResultJson()
-            );
+            JsonNode result =
+                    parseJson(
+                            experiment.getResultJson()
+                    );
 
-            if (result == null || !result.isObject()) {
+            if (result == null
+                    || !result.isObject()) {
 
                 throw new IllegalStateException(
-
                         "Invalid experiment result"
                 );
             }
 
-            boolean hasSolution = result
-                    .path("hasSolution")
-                    .asBoolean(false);
+            boolean hasSolution =
+                    result.path("hasSolution")
+                            .asBoolean(false);
 
-            boolean verified = result
-                    .path("verified")
-                    .asBoolean(false);
+            boolean verified =
+                    result.path("verified")
+                            .asBoolean(false);
 
-            String solverStatus = result
-                    .path("status")
-                    .asText("UNKNOWN");
+            String solverStatus =
+                    result.path("status")
+                            .asText("UNKNOWN");
 
             BigDecimal objective = null;
 
+            // 모든 알고리즘의 확정적 비용을 비교한다.
             if (hasSolution
                     && verified
                     && result.path("objective").isNumber()) {
 
-                objective = result
-                        .path("objective")
-                        .decimalValue();
+                objective =
+                        result.path("objective")
+                                .decimalValue();
             }
 
             boolean provenOptimal =
@@ -325,9 +324,7 @@ public class ExperimentHistoryService {
                             .asBoolean(false);
 
             candidates.add(
-
                     new Candidate(
-
                             experiment,
 
                             parseJson(
@@ -350,26 +347,28 @@ public class ExperimentHistoryService {
         }
 
         // 6. 관측된 최선의 목적함수 값
-        BigDecimal bestObserved = candidates.stream()
+        BigDecimal bestObserved =
+                candidates.stream()
 
-                .map(Candidate::objective)
+                        .map(Candidate::objective)
 
-                .filter(Objects::nonNull)
+                        .filter(Objects::nonNull)
 
-                .min(BigDecimal::compareTo)
+                        .min(BigDecimal::compareTo)
 
-                .orElse(null);
+                        .orElse(null);
 
         // 7. 최적성이 증명된 CP-SAT 목적함수
-        BigDecimal provenOptimal = candidates.stream()
+        BigDecimal provenOptimal =
+                candidates.stream()
 
-                .filter(Candidate::provenOptimal)
+                        .filter(Candidate::provenOptimal)
 
-                .map(Candidate::objective)
+                        .map(Candidate::objective)
 
-                .min(BigDecimal::compareTo)
+                        .min(BigDecimal::compareTo)
 
-                .orElse(null);
+                        .orElse(null);
 
         // 8. 알고리즘별 비교 결과 생성
         List<ComparisonRow> rows =
@@ -381,9 +380,7 @@ public class ExperimentHistoryService {
                     candidate.experiment();
 
             rows.add(
-
                     new ComparisonRow(
-
                             experiment.getId(),
 
                             experiment.getDataset().getId(),
@@ -422,7 +419,6 @@ public class ExperimentHistoryService {
         }
 
         return new ComparisonResponse(
-
                 problemId,
 
                 bestObserved,
@@ -436,6 +432,7 @@ public class ExperimentHistoryService {
     // 상대적인 목적함수 차이 계산
     private BigDecimal gap(
             BigDecimal objective,
+
             BigDecimal reference
     ) {
 
@@ -464,11 +461,11 @@ public class ExperimentHistoryService {
     ) {
 
         return experimentRepository
+
                 .findById(id)
 
                 .orElseThrow(
                         () -> new ResponseStatusException(
-
                                 HttpStatus.NOT_FOUND,
 
                                 "Experiment not found: " + id
@@ -478,14 +475,16 @@ public class ExperimentHistoryService {
 
     private PageRequest pagination(
             int page,
+
             int size
     ) {
 
-        if (page < 0 || page > 100000
-                || size < 1 || size > 100) {
+        if (page < 0
+                || page > 100000
+                || size < 1
+                || size > 100) {
 
             throw new IllegalArgumentException(
-
                     "Invalid pagination parameters"
             );
         }
@@ -498,11 +497,11 @@ public class ExperimentHistoryService {
     ) {
 
         if (problemId != null
+
                 && (problemId.isBlank()
                 || problemId.length() > 255)) {
 
             throw new IllegalArgumentException(
-
                     "Invalid problem ID"
             );
         }
@@ -517,12 +516,12 @@ public class ExperimentHistoryService {
                 || jobIds.size() > 20) {
 
             throw new IllegalArgumentException(
-
                     "Select between 2 and 20 experiments"
             );
         }
 
-        Set<Long> seen = new HashSet<>();
+        Set<Long> seen =
+                new HashSet<>();
 
         for (Long id : jobIds) {
 
@@ -531,7 +530,6 @@ public class ExperimentHistoryService {
                     || !seen.add(id)) {
 
                 throw new IllegalArgumentException(
-
                         "Invalid or duplicate experiment ID"
                 );
             }
@@ -552,7 +550,6 @@ public class ExperimentHistoryService {
         } catch (JsonProcessingException exception) {
 
             throw new IllegalStateException(
-
                     "Invalid stored JSON",
 
                     exception
