@@ -26,6 +26,7 @@ add_library(oroptima_core STATIC
     src/scheduler/ConstraintValidator.cpp
     src/scheduler/ScheduleDecoder.cpp
     src/scheduler/ObjectiveEvaluator.cpp
+    src/scheduler/RobustObjectiveEvaluator.cpp
     src/scheduler/BaselineSchedulers.cpp
     src/scheduler/ExactSolutionValidator.cpp
     src/scheduler/SimulatedAnnealingScheduler.cpp
@@ -315,6 +316,14 @@ if(BUILD_TESTING)
         monte_carlo_simulator_test
         tests/MonteCarloSimulatorTest.cpp
         MonteCarloSimulatorTest
+    )
+
+    # Robust Objective Evaluator Test
+
+    add_oroptima_test(
+        robust_objective_evaluator_test
+        tests/RobustObjectiveEvaluatorTest.cpp
+        RobustObjectiveEvaluatorTest
     )
 
     # CLI Integration Tests
