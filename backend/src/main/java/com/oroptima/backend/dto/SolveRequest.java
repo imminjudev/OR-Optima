@@ -29,7 +29,9 @@ public record SolveRequest(
         Integer workers,
 
         @NotNull
-        JsonNode problemDocument
+        JsonNode problemDocument,
+
+        RobustOptions robustOptions
 
 ) {
 
@@ -50,5 +52,32 @@ public record SolveRequest(
         if (workers == null) {
             workers = 1;
         }
+
+        if ("robust-sa".equals(algorithm)
+                && robustOptions == null) {
+
+            robustOptions = RobustOptions.defaults();
+        }
+    }
+
+    // 기존 코드 및 테스트 호환용 생성자
+    public SolveRequest(
+            String algorithm,
+            Integer budget,
+            Integer seed,
+            Integer timeLimitSeconds,
+            Integer workers,
+            JsonNode problemDocument
+    ) {
+
+        this(
+                algorithm,
+                budget,
+                seed,
+                timeLimitSeconds,
+                workers,
+                problemDocument,
+                null
+        );
     }
 }

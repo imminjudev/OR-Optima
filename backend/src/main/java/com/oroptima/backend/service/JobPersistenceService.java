@@ -29,9 +29,7 @@ import java.math.BigDecimal;
 public class JobPersistenceService {
 
     private static final Logger log =
-            LoggerFactory.getLogger(
-                    JobPersistenceService.class
-            );
+            LoggerFactory.getLogger(JobPersistenceService.class);
 
     private final ProblemDatasetRepository datasetRepository;
 
@@ -48,11 +46,12 @@ public class JobPersistenceService {
     ) {
 
         this.datasetRepository = datasetRepository;
+
         this.experimentRepository = experimentRepository;
+
         this.mapper = mapper;
     }
 
-    // 1. 작업 생성
     @Transactional
     public JobResponse create(SolveRequest request) {
 
@@ -63,36 +62,37 @@ public class JobPersistenceService {
 
         ProblemDataset dataset =
                 datasetRepository.save(
+
                         new ProblemDataset(
                                 problemId,
-
-                                request.problemDocument()
-                                        .toString()
+                                request.problemDocument().toString()
                         )
                 );
 
-        ObjectNode parameters =
-                mapper.createObjectNode();
+        ObjectNode parameters = mapper.createObjectNode();
 
-        parameters.put(
-                "budget",
-                request.budget()
-        );
+        parameters.put("budget", request.budget());
 
-        parameters.put(
-                "seed",
-                request.seed()
-        );
+        parameters.put("seed", request.seed());
 
         parameters.put(
                 "timeLimitSeconds",
                 request.timeLimitSeconds()
         );
 
-        parameters.put(
-                "workers",
-                request.workers()
-        );
+        parameters.put("workers", request.workers());
+
+        // Robust SA 설정 전체 저장
+        if (request.robustOptions() != null) {
+
+            JsonNode robustParameters =
+                    mapper.valueToTree(request.robustOptions());
+
+            parameters.set(
+                    "robustOptions",
+                    robustParameters
+            );
+        }
 
         SchedulingExperiment experiment =
                 new SchedulingExperiment(
@@ -107,14 +107,11 @@ public class JobPersistenceService {
                 );
 
         SchedulingExperiment saved =
-                experimentRepository.saveAndFlush(
-                        experiment
-                );
+                experimentRepository.saveAndFlush(experiment);
 
         return toResponse(saved);
     }
 
-    // 2. 작업 실행 상태 변경
     @Transactional
     public void markRunning(Long jobId) {
 
@@ -124,7 +121,6 @@ public class JobPersistenceService {
         experiment.markRunning();
     }
 
-    // 3. 실행 완료 및 결과 저장
     @Transactional
     public void complete(
             Long jobId,
@@ -142,21 +138,16 @@ public class JobPersistenceService {
                         ? objectiveNode.decimalValue()
                         : null;
 
-        double runtime =
-                result.path("elapsedMs")
-                        .asDouble(Double.NaN);
+        double runtime = result.path("elapsedMs")
+                .asDouble(Double.NaN);
 
         experiment.complete(
-
                 objective,
-
                 runtime,
-
                 result.toString()
         );
     }
 
-    // 4. 실행 실패 처리
     @Transactional
     public void fail(
             Long jobId,
@@ -173,7 +164,6 @@ public class JobPersistenceService {
         }
     }
 
-    // 5. 작업 상태 조회
     @Transactional(readOnly = true)
     public JobResponse get(Long jobId) {
 
@@ -182,7 +172,6 @@ public class JobPersistenceService {
         );
     }
 
-    // 6. 서버 재시작 시 미완료 작업 정리
     @Transactional
     public void recoverInterruptedJobs() {
 
@@ -215,18 +204,13 @@ public class JobPersistenceService {
         }
     }
 
-    private SchedulingExperiment findExperiment(
-            Long jobId
-    ) {
+    private SchedulingExperiment findExperiment(Long jobId) {
 
-        return experimentRepository
-                .findById(jobId)
+        return experimentRepository.findById(jobId)
 
                 .orElseThrow(
                         () -> new ResponseStatusException(
-
                                 HttpStatus.NOT_FOUND,
-
                                 "Job not found: " + jobId
                         )
                 );
@@ -249,9 +233,7 @@ public class JobPersistenceService {
             } catch (JsonProcessingException exception) {
 
                 throw new IllegalStateException(
-
                         "Invalid stored result JSON",
-
                         exception
                 );
             }

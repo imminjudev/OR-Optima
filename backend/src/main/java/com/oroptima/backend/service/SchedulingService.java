@@ -2,7 +2,9 @@ package com.oroptima.backend.service;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
+import com.oroptima.backend.dto.RobustOptions;
 import com.oroptima.backend.dto.SolveRequest;
+
 import com.oroptima.backend.validation.ProblemValidator;
 import com.oroptima.backend.exception.SolverTimeoutException;
 
@@ -19,9 +21,7 @@ import java.util.concurrent.Semaphore;
 public class SchedulingService {
 
     private static final Logger log =
-            LoggerFactory.getLogger(
-                    SchedulingService.class
-            );
+            LoggerFactory.getLogger(SchedulingService.class);
 
     private final SolverService solverService;
 
@@ -32,7 +32,6 @@ public class SchedulingService {
 
     public SchedulingService(
             SolverService solverService,
-
             ProblemValidator validator
     ) {
 
@@ -40,55 +39,43 @@ public class SchedulingService {
         this.validator = validator;
     }
 
-    // 공통 요청 검증
-    public void validateRequest(
-            SolveRequest request
-    ) {
+    public void validateRequest(SolveRequest request) {
+
+        RobustOptions.resolve(
+                request.algorithm(),
+                request.budget(),
+                request.robustOptions()
+        );
 
         validator.validate(
-
                 request.problemDocument(),
-
                 request.algorithm()
         );
 
-        if (!solverService.isAvailable(
-                request.algorithm()
-        )) {
+        if (!solverService.isAvailable(request.algorithm())) {
 
             throw new ResponseStatusException(
-
                     HttpStatus.SERVICE_UNAVAILABLE,
-
                     "Solver is not available"
             );
         }
     }
 
-    // 기존 동기식 실행
-    public ObjectNode solve(
-            SolveRequest request
-    ) {
+    public ObjectNode solve(SolveRequest request) {
 
         validateRequest(request);
 
         if (!executionPermit.tryAcquire()) {
 
             throw new ResponseStatusException(
-
                     HttpStatus.TOO_MANY_REQUESTS,
-
                     "Another scheduling request is running"
             );
         }
 
-        return execute(
-                request,
-                () -> {}
-        );
+        return execute(request, () -> {});
     }
 
-    // 비동기 작업용 실행
     public ObjectNode solveQueued(
             SolveRequest request,
             Runnable onStart
@@ -98,7 +85,6 @@ public class SchedulingService {
 
         try {
 
-            // 기존 실행이 끝날 때까지 대기
             executionPermit.acquire();
 
         } catch (InterruptedException exception) {
@@ -106,20 +92,14 @@ public class SchedulingService {
             Thread.currentThread().interrupt();
 
             throw new IllegalStateException(
-
                     "Scheduling request interrupted",
-
                     exception
             );
         }
 
-        return execute(
-                request,
-                onStart
-        );
+        return execute(request, onStart);
     }
 
-    // 동기식과 비동기식에서 공통 사용
     private ObjectNode execute(
             SolveRequest request,
             Runnable onStart
@@ -127,42 +107,50 @@ public class SchedulingService {
 
         try {
 
-            // 실행 권한을 얻은 후 RUNNING으로 전환
             onStart.run();
 
             log.info(
-
                     "Scheduling started: algorithm={}, budget={}, seed={}",
-
                     request.algorithm(),
-
                     request.budget(),
-
                     request.seed()
             );
 
-            ObjectNode result = solverService.solve(
+            ObjectNode result;
 
-                    request.problemDocument()
-                            .toString(),
+            if ("robust-sa".equals(request.algorithm())) {
 
-                    request.algorithm(),
+                log.info(
+                        "Robust SA options: {}",
+                        request.robustOptions()
+                );
 
-                    request.budget(),
+                result = solverService.solve(
+                        request.problemDocument().toString(),
+                        request.algorithm(),
+                        request.budget(),
+                        request.seed(),
+                        request.timeLimitSeconds(),
+                        request.workers(),
+                        request.robustOptions()
+                );
 
-                    request.seed(),
+            } else {
 
-                    request.timeLimitSeconds(),
-
-                    request.workers()
-            );
+                // 기존 알고리즘 호출 인터페이스 유지
+                result = solverService.solve(
+                        request.problemDocument().toString(),
+                        request.algorithm(),
+                        request.budget(),
+                        request.seed(),
+                        request.timeLimitSeconds(),
+                        request.workers()
+                );
+            }
 
             log.info(
-
                     "Scheduling completed: algorithm={}, status={}",
-
                     request.algorithm(),
-
                     result.path("status").asText()
             );
 
@@ -176,32 +164,22 @@ public class SchedulingService {
             );
 
             throw new ResponseStatusException(
-
                     HttpStatus.GATEWAY_TIMEOUT,
-
                     "Solver execution timed out",
-
                     exception
             );
-        }
-        
-        catch (IllegalStateException exception) {
+
+        } catch (IllegalStateException exception) {
 
             log.error(
-
                     "Scheduling failed: {}",
-
                     request.algorithm(),
-
                     exception
             );
 
             throw new ResponseStatusException(
-
                     HttpStatus.BAD_GATEWAY,
-
                     "Solver execution failed",
-
                     exception
             );
 
