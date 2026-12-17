@@ -357,6 +357,15 @@ if(BUILD_TESTING)
                 "$<TARGET_FILE:oroptima_simulate>"
         )
 
+        add_test(
+            NAME RobustCliTest
+            COMMAND
+                ${Python3_EXECUTABLE}
+                "${CMAKE_CURRENT_SOURCE_DIR}/../scripts/test_robust_cli.py"
+                "$<TARGET_FILE:oroptima_solve>"
+                "$<TARGET_FILE:oroptima_simulate>"
+        )
+
     endif()
 
 endif()
