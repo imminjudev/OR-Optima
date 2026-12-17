@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>OR-Optima | Dynamic Rescheduling</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/robustness.css">
+    <link rel="stylesheet" href="/css/dynamic.css">
+
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/dynamic.js" defer></script>
+</head>
+
+<body data-page="dynamic">
+
+<div class="app">
+
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <main class="main">
+
+        <header id="app-topbar" class="topbar"></header>
+
+        <div class="content dynamic-page">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Dynamic Rescheduling</h1>
+                    <p>응급 수술과 지연 발생에 따른 일정 재조정 및 안정성 분석</p>
+                </div>
+
+                <a href="/results.html" class="button secondary">
+                    Results
+                </a>
+            </div>
+
+            <div class="lab-grid">
+
+                <!-- Source schedule -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <h2>기준 일정</h2>
+                    </div>
+
+                    <div class="lab-body">
+
+                        <form id="source-form">
+
+                            <fieldset id="source-fields">
+
+                                <label for="experiment-picker">
+                                    최근 완료 실험
+                                </label>
+
+                                <select id="experiment-picker"></select>
+
+                                <label for="experiment-id">
+                                    Experiment ID
+                                </label>
+
+                                <div class="inline-field">
+
+                                    <input id="experiment-id"
+                                           inputmode="numeric"
+                                           pattern="[1-9][0-9]*"
+                                           required>
+
+                                    <button class="button secondary"
+                                            type="submit">
+                                        불러오기
+                                    </button>
+
+                                </div>
+
+                            </fieldset>
+
+                        </form>
+
+                        <p id="source-message"
+                           class="lab-message"
+                           role="status"></p>
+
+                        <div id="source-info"
+                             class="source-box"
+                             hidden>
+
+                            <strong id="source-name"></strong>
+
+                            <p id="active-version"></p>
+
+                            <p id="current-time"></p>
+
+                            <div class="dynamic-actions">
+
+                                <a id="original-link" class="text-link">
+                                    원본 결과 보기
+                                </a>
+
+                                <button id="reset-version"
+                                        class="button secondary"
+                                        type="button">
+
+                                    원본 일정으로 돌아가기
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Dynamic event -->
+
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <h2>이벤트 발생</h2>
+                    </div>
+
+                    <form id="event-form" class="lab-body">
+
+                        <fieldset id="event-fields" disabled>
+
+                            <label for="event-type">
+                                이벤트 종류
+                            </label>
+
+                            <select id="event-type">
+
+                                <option value="emergencyArrival">
+                                    응급 환자 발생
+                                </option>
+
+                                <option value="surgeryDelay">
+                                    수술 지연
+                                </option>
+
+                            </select>
+
+                            <div class="field-grid">
+
+                                <label>
+                                    발생 시각 (분)
+
+                                    <input id="event-time"
+                                           type="number"
+                                           min="0" max="10080"
+                                           step="1"
+                                           value="0"
+                                           required>
+                                </label>
+
+                                <label>
+                                    안정성 가중치
+
+                                    <input id="stability-weight"
+                                           type="number"
+                                           min="0" max="10000"
+                                           step="any"
+                                           value="10"
+                                           required>
+                                </label>
+
+                                <label>
+                                    탐색 예산
+
+                                    <input id="budget"
+                                           type="number"
+                                           min="1" max="5000"
+                                           step="1"
+                                           value="100"
+                                           required>
+                                </label>
+
+                                <label>
+                                    시드
+
+                                    <input id="seed"
+                                           type="number"
+                                           min="0" max="4294967295"
+                                           step="1"
+                                           value="42"
+                                           required>
+                                </label>
+
+                            </div>
+
+                            <!-- Emergency -->
+
+                            <fieldset id="emergency-fields">
+
+                                <div class="field-grid">
+
+                                    <label>
+                                        응급 수술 ID
+
+                                        <input id="emergency-id"
+                                               maxlength="255"
+                                               required>
+                                    </label>
+
+                                    <label>
+                                        수술 이름
+
+                                        <input id="emergency-name"
+                                               value="Emergency Surgery"
+                                               maxlength="255"
+                                               required>
+                                    </label>
+
+                                    <label>
+                                        전문과
+
+                                        <select id="specialty">
+
+                                            <option value="GeneralSurgery">
+                                                일반외과
+                                            </option>
+
+                                            <option value="Orthopedics">
+                                                정형외과
+                                            </option>
+
+                                            <option value="CardiacSurgery">
+                                                심장외과
+                                            </option>
+
+                                        </select>
+                                    </label>
+
+                                    <label>
+                                        예상 소요시간 (분)
+
+                                        <input id="duration"
+                                               type="number"
+                                               min="1" max="10080"
+                                               step="1"
+                                               value="60"
+                                               required>
+                                    </label>
+
+                                    <label>
+                                        필요 간호사 수
+
+                                        <input id="nurses"
+                                               type="number"
+                                               min="0" max="300"
+                                               step="1"
+                                               value="1"
+                                               required>
+                                    </label>
+
+                                </div>
+
+                                <div class="field-grid">
+
+                                    <label>
+                                        고정 장비 (복수 선택)
+
+                                        <select id="fixed-equipment"
+                                                multiple size="4">
+
+                                            <option>CArm</option>
+                                            <option>Ultrasound</option>
+                                            <option>Laparoscope</option>
+                                            <option>HeartLungMachine</option>
+
+                                        </select>
+
+                                    </label>
+
+                                    <label>
+                                        이동 장비 (복수 선택)
+
+                                        <select id="mobile-equipment"
+                                                multiple size="4">
+
+                                            <option>CArm</option>
+                                            <option>Ultrasound</option>
+                                            <option>Laparoscope</option>
+                                            <option>HeartLungMachine</option>
+
+                                        </select>
+
+                                    </label>
+
+                                </div>
+
+                            </fieldset>
+
+                            <!-- Delay -->
+
+                            <fieldset id="delay-fields" hidden disabled>
+
+                                <label for="delay-surgery">
+                                    발생 시각에 진행 중인 수술
+                                </label>
+
+                                <select id="delay-surgery" required></select>
+
+                                <label for="additional-minutes">
+                                    추가 소요시간 (분)
+                                </label>
+
+                                <input id="additional-minutes"
+                                       type="number"
+                                       min="1" max="10080"
+                                       step="1"
+                                       value="10"
+                                       required>
+
+                                <p class="muted" id="delay-note"></p>
+
+                            </fieldset>
+
+                            <button id="apply-event"
+                                    class="button full"
+                                    type="submit">
+
+                                이벤트 적용 및 재스케줄링
+
+                            </button>
+
+                        </fieldset>
+
+                        <p id="event-message"
+                           class="lab-message"
+                           role="status"></p>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+            <!-- Gantt chart -->
+
+            <section id="schedule-panel" class="panel" hidden>
+
+                <div class="panel-header">
+
+                    <h2>수술실 간트차트</h2>
+
+                    <span id="chart-caption" class="muted"></span>
+
+                </div>
+
+                <div class="schedule-legend">
+
+                    <span>
+                        <i class="legend-dot unchanged"></i>
+                        기존 배정 유지
+                    </span>
+
+                    <span>
+                        <i class="legend-dot frozen"></i>
+                        이미 시작된 수술
+                    </span>
+
+                    <span>
+                        <i class="legend-dot changed"></i>
+                        일정 변경
+                    </span>
+
+                    <span>
+                        <i class="legend-dot extended"></i>
+                        진행 중 수술 연장
+                    </span>
+
+                    <span>
+                        <i class="legend-dot added"></i>
+                        신규 배정
+                    </span>
+
+                    <span>
+                        <i class="legend-dot dropped"></i>
+                        배정 취소
+                    </span>
+
+                    <span>
+                        <i class="legend-dot event"></i>
+                        이벤트 시각
+                    </span>
+
+                </div>
+
+                <div class="timeline-scroll">
+                    <div id="timeline" class="timeline"></div>
+                </div>
+
+                <p class="chart-note muted">
+
+                    시간은 계획 시작부터 경과한 분 단위입니다.
+                    빈 구간은 수술이 배정되지 않은 시간이며,
+                    준비·청소 시간은 별도 표시하지 않습니다.
+
+                </p>
+
+            </section>
+
+            <!-- Analysis -->
+
+            <section id="analysis" hidden>
+
+                <div class="page-heading result-heading">
+
+                    <div>
+                        <h2>재스케줄링 분석</h2>
+                        <p id="result-caption"></p>
+                    </div>
+
+                    <button id="download-result"
+                            class="button secondary"
+                            type="button">
+                        JSON 다운로드
+                    </button>
+
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card accent">
+
+                        <span>일정 안정성</span>
+
+                        <strong id="stability-percent">—</strong>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>변경된 수술</span>
+
+                        <strong id="changed-count">—</strong>
+
+                        <small id="drop-add"></small>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>총 시작시간 변경량</span>
+
+                        <strong id="total-shift">—</strong>
+
+                        <small id="frozen-count"></small>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <span>합산 목적함수</span>
+
+                        <strong id="combined">—</strong>
+
+                        <small id="stability-cost"></small>
+
+                    </article>
+
+                </div>
+
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <h2>이벤트 전후 운영 지표</h2>
+                    </div>
+
+                    <p id="comparison-note" class="chart-note muted"></p>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>지표</th>
+                                    <th>이벤트 전</th>
+                                    <th>이벤트 후</th>
+                                    <th>차이 (후 - 전)</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="metrics-table"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <section class="panel">
+
+                    <div class="panel-header">
+
+                        <h2>수술별 변경 내역</h2>
+
+                        <label class="inline-check">
+
+                            <input id="show-unchanged" type="checkbox">
+
+                            변경 없는 수술 포함
+
+                        </label>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>수술 ID</th>
+                                    <th>상태</th>
+                                    <th>변경 전</th>
+                                    <th>변경 후</th>
+                                    <th>시작시간 차이</th>
+                                    <th>변경 항목</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="changes-table"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- Revision history -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <h2>이벤트 이력 및 버전 선택</h2>
+
+                    <button id="refresh-history"
+                            class="button secondary"
+                            type="button">
+
+                        새로고침
+
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>버전</th>
+                                <th>부모 버전</th>
+                                <th>이벤트</th>
+                                <th>시각 (분)</th>
+                                <th>목적함수</th>
+                                <th>변경 수술</th>
+                                <th></th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="history-table">
+
+                            <tr>
+
+                                <td class="empty" colspan="7">
+
+                                    실험을 먼저 불러오세요.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="history-controls">
+
+                    <button id="previous-history"
+                            class="button secondary"
+                            type="button">
+
+                        이전
+
+                    </button>
+
+                    <span id="history-page" class="muted">—</span>
+
+                    <button id="next-history"
+                            class="button secondary"
+                            type="button">
+
+                        다음
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <footer id="app-footer" class="footer"></footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

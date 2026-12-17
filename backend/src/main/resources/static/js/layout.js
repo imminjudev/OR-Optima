@@ -37,6 +37,12 @@
         },
 
         {
+            key: "dynamic",
+            label: "Dynamic Rescheduling",
+            url: "/dynamic.html"
+        },
+
+        {
             key: "algorithms",
             label: "Algorithms",
             url: "/#algorithms"
@@ -97,20 +103,27 @@
         );
 
         const navigation = createElement(
+
             "nav",
+
             "navigation"
         );
 
         navigation.setAttribute(
+
             "aria-label",
+
             "주 메뉴"
         );
 
         navigation.append(
 
             createElement(
+
                 "span",
+
                 "nav-label",
+
                 "WORKSPACE"
             )
         );
@@ -118,8 +131,11 @@
         for (const item of pages) {
 
             const link = createElement(
+
                 "a",
+
                 "",
+
                 item.label
             );
 
@@ -131,15 +147,20 @@
         }
 
         const footer = createElement(
+
             "div",
+
             "sidebar-footer"
         );
 
         footer.append(
 
             createElement(
+
                 "span",
+
                 "",
+
                 "Research Edition"
             )
         );
@@ -147,8 +168,11 @@
         if (page === "dashboard") {
 
             const version = createElement(
+
                 "small",
+
                 "",
+
                 "—"
             );
 
@@ -158,8 +182,11 @@
         }
 
         sidebar.replaceChildren(
+
             brand,
+
             navigation,
+
             footer
         );
 
@@ -194,7 +221,9 @@
                     link.dataset.page === activePage;
 
                 link.classList.toggle(
+
                     "active",
+
                     active
                 );
 
@@ -205,6 +234,7 @@
                         "aria-current",
 
                         activePage === "algorithms"
+
                             || activePage === "system"
 
                             ? "location"
@@ -228,11 +258,14 @@
         const topbar = $("app-topbar");
 
         const breadcrumb = createElement(
+
             "div",
+
             "breadcrumb"
         );
 
         const current = pages.find(
+
             item => item.key === page
         );
 
@@ -292,7 +325,9 @@
         function updateLink() {
 
             const id = new URLSearchParams(
+
                 window.location.search
+
             ).get("jobId");
 
             const status =
@@ -325,8 +360,11 @@
         );
 
         const options = {
+
             childList: true,
+
             subtree: true,
+
             characterData: true
         };
 
@@ -348,12 +386,16 @@
     initializeResultLink();
 
     window.addEventListener(
+
         "hashchange",
+
         updateActiveMenu
     );
 
     window.addEventListener(
+
         "pageshow",
+
         updateActiveMenu
     );
 
