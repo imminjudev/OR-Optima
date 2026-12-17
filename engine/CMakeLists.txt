@@ -31,6 +31,7 @@ add_library(oroptima_core STATIC
     src/scheduler/SimulatedAnnealingScheduler.cpp
     src/scheduler/GeneticAlgorithmScheduler.cpp
     src/scheduler/StabilityEvaluator.cpp
+    src/scheduler/DynamicRescheduler.cpp
 )
 
 target_include_directories(oroptima_core PUBLIC
@@ -237,6 +238,14 @@ if(BUILD_TESTING)
         stability_evaluator_test
         tests/StabilityEvaluatorTest.cpp
         StabilityEvaluatorTest
+    )
+
+    # Dynamic Rescheduler Test
+
+    add_oroptima_test(
+        dynamic_rescheduler_test
+        tests/DynamicReschedulerTest.cpp
+        DynamicReschedulerTest
     )
 
 endif()
