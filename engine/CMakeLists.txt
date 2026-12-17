@@ -58,6 +58,7 @@ else()
 endif()
 
 # Common Application Registration
+
 function(add_oroptima_app target source)
 
     add_executable(${target}
@@ -71,6 +72,7 @@ function(add_oroptima_app target source)
 endfunction()
 
 # Applications
+
 add_oroptima_app(
     oroptima
     src/main.cpp
@@ -107,18 +109,21 @@ target_link_libraries(
 )
 
 # Simulated Annealing
+
 add_oroptima_app(
     oroptima_sa
     src/sa_main.cpp
 )
 
 # Genetic Algorithm
+
 add_oroptima_app(
     oroptima_ga
     src/ga_main.cpp
 )
 
 # Unified Scheduling Application
+
 add_oroptima_app(
     oroptima_solve
     src/solve_main.cpp
@@ -130,6 +135,7 @@ target_link_libraries(
 )
 
 # Testing
+
 include(CTest)
 
 if(BUILD_TESTING)
@@ -207,11 +213,18 @@ if(BUILD_TESTING)
         SimulatedAnnealingTest
     )
 
-    # Genetic Algorithm Test
     add_oroptima_test(
         genetic_algorithm_test
         tests/GeneticAlgorithmTest.cpp
         GeneticAlgorithmTest
+    )
+
+    # Frozen Schedule Decoder Test
+
+    add_oroptima_test(
+        frozen_schedule_decoder_test
+        tests/FrozenScheduleDecoderTest.cpp
+        FrozenScheduleDecoderTest
     )
 
 endif()

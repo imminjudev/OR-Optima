@@ -20,25 +20,27 @@ using Calendars =
 using SurgeryIndex =
     std::unordered_map<Id, const Surgery*>;
 
-// 의료 자원별 예약 상태
 struct State {
+
     Calendars rooms;
     Calendars surgeons;
     Calendars nurses;
     Calendars equipment;
 };
 
-// 가용시간 검사
+
+// ========================================
+// Resource validation
+// ========================================
+
 bool within(
     TimeWindow slot,
     TimeWindow availability
 ) {
-    return
-        slot.start >= availability.start &&
-        slot.end <= availability.end;
+    return slot.start >= availability.start &&
+           slot.end <= availability.end;
 }
 
-// 필요한 장비 종류 및 수량 검사
 bool containsTypes(
     const std::vector<EquipmentType>& available,
     const std::vector<EquipmentType>& required
@@ -47,6 +49,7 @@ bool containsTypes(
     auto b = required;
 
     std::sort(a.begin(), a.end());
+
     std::sort(b.begin(), b.end());
 
     return std::includes(
@@ -57,13 +60,14 @@ bool containsTypes(
     );
 }
 
-// 의료진 근무 가능 여부 검사
+// 기존 예약을 포함해 의료진의 연속 근무 제한을 검사한다.
 bool canWork(
     ResourceCalendar& calendar,
     TimeWindow slot,
     const WorkLimits& limits
 ) {
     if (!calendar.canReserve(slot)) {
+
         return false;
     }
 
@@ -73,28 +77,30 @@ bool canWork(
            trial.respectsWorkLimits(limits);
 }
 
-// 입력 데이터 검증
+
+// ========================================
+// Input validation
+// ========================================
+
 SurgeryIndex checkInput(
     const ProblemInstance& p,
     const std::vector<Id>& order,
+    const std::vector<ScheduleEntry>& frozenEntries,
+    Minute notBefore,
     const RoomAssignments& fixedRooms
 ) {
-    ConstraintValidator validator;
-
-    const auto checked = validator.validate(
-        p,
-        Schedule{p.id, {}},
-        false
-    );
-
-    if (!checked.isValid()) {
+    if (
+        p.horizonMinutes <= 0 ||
+        notBefore < 0 ||
+        notBefore > p.horizonMinutes
+    ) {
         throw std::invalid_argument(
-            checked.violations.front()
+            "Invalid rescheduling time"
         );
     }
 
-    // 자원 가용시간 검사
     const auto checkWindow = [&](TimeWindow w) {
+
         if (
             w.start < 0 ||
             w.start >= w.end ||
@@ -106,30 +112,34 @@ SurgeryIndex checkInput(
         }
     };
 
-    // 정규 근무 종료시간 검사
     const auto checkRegular = [&](
         TimeWindow w,
         Minute end
     ) {
+
         checkWindow(w);
 
         if (end < w.start || end > w.end) {
+
             throw std::invalid_argument(
                 "Invalid regular end"
             );
         }
     };
 
-    // 수술실 정보 검사
     std::unordered_set<Id> roomIds;
 
+    // Operating rooms
+
     for (const auto& r : p.rooms) {
+
         checkRegular(
             r.availability,
             r.regularEnd
         );
 
         if (r.turnoverMinutes < 0) {
+
             throw std::invalid_argument(
                 "Invalid turnover"
             );
@@ -138,30 +148,39 @@ SurgeryIndex checkInput(
         roomIds.insert(r.id);
     }
 
-    // 의료진 가용시간 검사
+    // Surgeons
+
     for (const auto& d : p.surgeons) {
+
         checkRegular(
             d.availability,
             d.regularEnd
         );
     }
 
+    // Nurses
+
     for (const auto& n : p.nurses) {
+
         checkRegular(
             n.availability,
             n.regularEnd
         );
     }
 
-    // 의료 장비 가용시간 검사
+    // Equipment
+
     for (const auto& e : p.equipment) {
+
         checkWindow(e.availability);
     }
 
-    // 수술 인덱스 생성
+    // Surgery index
+
     SurgeryIndex surgeries;
 
     for (const auto& s : p.surgeries) {
+
         if (
             s.estimatedDuration <= 0 ||
             s.releaseTime < 0 ||
@@ -176,31 +195,64 @@ SurgeryIndex checkInput(
         surgeries.emplace(s.id, &s);
     }
 
-    // 모든 수술이 순열에 포함되어 있는지 검사
-    if (order.size() != surgeries.size()) {
+    // 고정된 일정의 제약조건 검증
+
+    const auto checked =
+        ConstraintValidator{}.validate(
+            p,
+            Schedule{p.id, frozenEntries},
+            false
+        );
+
+    if (!checked.isValid()) {
+
         throw std::invalid_argument(
-            "Order must contain every surgery"
+            "Invalid frozen schedule: " +
+            checked.violations.front()
         );
     }
 
-    // 수술 순열 중복 검사
+    // 고정 수술과 변경 가능 수술은 중복될 수 없다.
+
     std::unordered_set<Id> seen;
 
+    std::unordered_set<Id> remainingIds;
+
+    for (const auto& entry : frozenEntries) {
+
+        seen.insert(entry.surgeryId);
+    }
+
     for (const auto& id : order) {
+
         if (
             !surgeries.contains(id) ||
             !seen.insert(id).second
         ) {
             throw std::invalid_argument(
-                "Unknown or duplicate surgery: " + id
+                "Unknown, duplicate or frozen surgery in order: " +
+                id
             );
         }
+
+        remainingIds.insert(id);
     }
 
-    // 지정 수술실 검사
+    // 모든 수술이 고정 또는 재배정 대상에 포함되어야 한다.
+
+    if (seen.size() != surgeries.size()) {
+
+        throw std::invalid_argument(
+            "Frozen entries and order must cover every surgery"
+        );
+    }
+
+    // 수술실 지정은 재배정 대상에 대해서만 허용한다.
+
     for (const auto& [surgeryId, roomId] : fixedRooms) {
+
         if (
-            !surgeries.contains(surgeryId) ||
+            !remainingIds.contains(surgeryId) ||
             !roomIds.contains(roomId)
         ) {
             throw std::invalid_argument(
@@ -212,25 +264,106 @@ SurgeryIndex checkInput(
     return surgeries;
 }
 
-// 가장 이른 배정 가능 시간 탐색
+
+// ========================================
+// Resource reservation
+// ========================================
+
+void reserveEntry(
+    State& state,
+    const ScheduleEntry& entry,
+    Minute turnover
+) {
+    const TimeWindow slot{
+        entry.start,
+        entry.end
+    };
+
+    const auto book = [&](
+        ResourceCalendar& calendar,
+        Minute gap = 0
+    ) {
+
+        if (!calendar.reserve(slot, gap)) {
+
+            throw std::logic_error(
+                "Reservation failed"
+            );
+        }
+    };
+
+    book(
+        state.rooms[entry.roomId],
+        turnover
+    );
+
+    book(state.surgeons[entry.surgeonId]);
+
+    for (const auto& id : entry.nurseIds) {
+
+        book(state.nurses[id]);
+    }
+
+    for (const auto& id : entry.equipmentIds) {
+
+        book(state.equipment[id]);
+    }
+}
+
+
+// ========================================
+// Frozen reservations
+// ========================================
+
+void reserveFrozenEntries(
+    const ProblemInstance& p,
+    const std::vector<ScheduleEntry>& frozenEntries,
+    State& state
+) {
+    std::unordered_map<Id, Minute> turnovers;
+
+    for (const auto& room : p.rooms) {
+
+        turnovers.emplace(
+            room.id,
+            room.turnoverMinutes
+        );
+    }
+
+    for (const auto& entry : frozenEntries) {
+
+        reserveEntry(
+            state,
+            entry,
+            turnovers.at(entry.roomId)
+        );
+    }
+}
+
+
+// ========================================
+// Earliest feasible scheduling
+// ========================================
+
 std::optional<ScheduleEntry> findEarliest(
     const ProblemInstance& p,
     const Surgery& s,
     const RoomAssignments& fixedRooms,
-    State& state
+    State& state,
+    Minute notBefore
 ) {
-    // 기본적인 배정 가능성 검사
     if (
         s.estimatedDuration > p.horizonMinutes ||
-        static_cast<std::size_t>(s.requiredNurses) >
-            p.nurses.size()
+
+        static_cast<std::size_t>(
+            s.requiredNurses
+        ) > p.nurses.size()
     ) {
         return std::nullopt;
     }
 
     const auto fixed = fixedRooms.find(s.id);
 
-    // 수술에 적합한 수술실 목록 생성
     std::vector<const OperatingRoom*> rooms;
 
     for (const auto& r : p.rooms) {
@@ -251,57 +384,74 @@ std::optional<ScheduleEntry> findEarliest(
     }
 
     if (rooms.empty()) {
+
         return std::nullopt;
     }
 
-    // 가능한 마지막 수술 시작시간
+    // 새 수술은 현재 시각 이전에 시작할 수 없다.
+
+    const Minute first =
+        std::max(
+            s.releaseTime,
+            notBefore
+        );
+
     const Minute last =
         p.horizonMinutes - s.estimatedDuration;
 
-    // 1분 단위 시작시간 탐색
+    // 1분 단위로 배정 가능한 시간을 탐색한다.
+
     for (
-        Minute start = s.releaseTime;
+        Minute start = first;
         start <= last;
         ++start
     ) {
+
         const TimeWindow slot{
             start,
             start + s.estimatedDuration
         };
 
         // =========================
-        // 수술실 탐색
+        // 1. Operating room
         // =========================
 
         const OperatingRoom* room = nullptr;
 
         for (const auto* r : rooms) {
+
             if (
                 within(slot, r->availability) &&
+
                 state.rooms[r->id].canReserve(
                     slot,
                     r->turnoverMinutes
                 )
             ) {
                 room = r;
+
                 break;
             }
         }
 
         if (!room) {
+
             continue;
         }
 
         // =========================
-        // 담당 의사 탐색
+        // 2. Surgeon
         // =========================
 
         const Surgeon* surgeon = nullptr;
 
         for (const auto& d : p.surgeons) {
+
             if (
                 d.specialty == s.specialty &&
+
                 within(slot, d.availability) &&
+
                 canWork(
                     state.surgeons[d.id],
                     slot,
@@ -309,16 +459,18 @@ std::optional<ScheduleEntry> findEarliest(
                 )
             ) {
                 surgeon = &d;
+
                 break;
             }
         }
 
         if (!surgeon) {
+
             continue;
         }
 
         // =========================
-        // 간호사 탐색
+        // 3. Nurses
         // =========================
 
         std::vector<Id> nurses;
@@ -331,11 +483,13 @@ std::optional<ScheduleEntry> findEarliest(
         for (const auto& n : p.nurses) {
 
             if (nurses.size() == needed) {
+
                 break;
             }
 
             if (
                 within(slot, n.availability) &&
+
                 canWork(
                     state.nurses[n.id],
                     slot,
@@ -347,20 +501,26 @@ std::optional<ScheduleEntry> findEarliest(
         }
 
         if (nurses.size() != needed) {
+
             continue;
         }
 
         // =========================
-        // 이동형 의료 장비 탐색
+        // 4. Mobile equipment
         // =========================
 
         std::vector<Id> equipment;
 
-        for (const auto type : s.requiredMobileEquipment) {
+        for (
+            const auto type :
+            s.requiredMobileEquipment
+        ) {
 
             for (const auto& e : p.equipment) {
+
                 if (
                     e.type == type &&
+
                     within(slot, e.availability) &&
 
                     std::find(
@@ -373,6 +533,7 @@ std::optional<ScheduleEntry> findEarliest(
                         .canReserve(slot)
                 ) {
                     equipment.push_back(e.id);
+
                     break;
                 }
             }
@@ -385,39 +546,9 @@ std::optional<ScheduleEntry> findEarliest(
             continue;
         }
 
-        // =========================
-        // 실제 자원 예약
-        // =========================
+        // 모든 자원이 확보된 경우에만 예약한다.
 
-        // 모든 자원을 확보한 경우에만 예약
-        const auto book = [&](
-            ResourceCalendar& calendar,
-            Minute gap = 0
-        ) {
-            if (!calendar.reserve(slot, gap)) {
-                throw std::logic_error(
-                    "Reservation failed"
-                );
-            }
-        };
-
-        book(
-            state.rooms[room->id],
-            room->turnoverMinutes
-        );
-
-        book(state.surgeons[surgeon->id]);
-
-        for (const auto& id : nurses) {
-            book(state.nurses[id]);
-        }
-
-        for (const auto& id : equipment) {
-            book(state.equipment[id]);
-        }
-
-        // 일정 배정 결과 반환
-        return ScheduleEntry{
+        ScheduleEntry entry{
             s.id,
             room->id,
             surgeon->id,
@@ -426,66 +557,128 @@ std::optional<ScheduleEntry> findEarliest(
             slot.start,
             slot.end
         };
+
+        reserveEntry(
+            state,
+            entry,
+            room->turnoverMinutes
+        );
+
+        return entry;
     }
 
-    // 배정 가능한 시간이 없는 경우
     return std::nullopt;
 }
 
 } // anonymous namespace
 
-// 전체 수술 순열 디코딩
+
+// ========================================
+// Static schedule decoding
+// ========================================
+
 DecodeResult ScheduleDecoder::decode(
     const ProblemInstance& problem,
     const std::vector<Id>& surgeryOrder,
     const RoomAssignments& fixedRooms
 ) const {
-    // 입력 데이터 검증
-    const auto surgeries = checkInput(
+    return decodeRemaining(
         problem,
         surgeryOrder,
+        {},
+        0,
+        fixedRooms
+    );
+}
+
+
+// ========================================
+// Dynamic schedule decoding
+// ========================================
+
+DecodeResult ScheduleDecoder::decodeRemaining(
+    const ProblemInstance& problem,
+    const std::vector<Id>& remainingOrder,
+    const std::vector<ScheduleEntry>& frozenEntries,
+    Minute notBefore,
+    const RoomAssignments& fixedRooms
+) const {
+    const auto surgeries = checkInput(
+
+        problem,
+
+        remainingOrder,
+
+        frozenEntries,
+
+        notBefore,
+
         fixedRooms
     );
 
-    // 의료 자원 상태 초기화
     State state;
+
+    // 완료, 진행 중 또는 명시적으로 고정된 예약을 복원한다.
+
+    reserveFrozenEntries(
+        problem,
+        frozenEntries,
+        state
+    );
 
     DecodeResult result;
 
     result.schedule.instanceId = problem.id;
 
-    // 수술 순열을 순서대로 처리
-    for (const auto& id : surgeryOrder) {
+    result.schedule.entries = frozenEntries;
+
+    // 변경 가능한 수술만 재배정한다.
+
+    for (const auto& id : remainingOrder) {
 
         auto entry = findEarliest(
+
             problem,
+
             *surgeries.at(id),
+
             fixedRooms,
-            state
+
+            state,
+
+            notBefore
         );
 
         if (entry) {
+
             result.schedule.entries.push_back(
                 std::move(*entry)
             );
-        }
-        else {
+
+        } else {
+
             result.unassignedSurgeryIds.push_back(id);
         }
     }
 
-    // 생성된 일정의 제약조건 검증
-    ConstraintValidator validator;
+    // 최종 일정 전체의 제약조건 검증
 
-    const auto checked = validator.validate(
-        problem,
-        result.schedule,
-        result.isComplete()
-    );
+    const auto checked =
+        ConstraintValidator{}.validate(
+
+            problem,
+
+            result.schedule,
+
+            result.isComplete()
+        );
 
     if (!checked.isValid()) {
+
         throw std::logic_error(
+
             "Decoder generated invalid schedule: " +
+
             checked.violations.front()
         );
     }
