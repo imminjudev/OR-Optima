@@ -30,6 +30,7 @@ add_library(oroptima_core STATIC
     src/scheduler/BaselineSchedulers.cpp
     src/scheduler/ExactSolutionValidator.cpp
     src/scheduler/SimulatedAnnealingScheduler.cpp
+    src/scheduler/RobustSimulatedAnnealingScheduler.cpp
     src/scheduler/GeneticAlgorithmScheduler.cpp
     src/scheduler/StabilityEvaluator.cpp
     src/scheduler/DynamicRescheduler.cpp
@@ -324,6 +325,14 @@ if(BUILD_TESTING)
         robust_objective_evaluator_test
         tests/RobustObjectiveEvaluatorTest.cpp
         RobustObjectiveEvaluatorTest
+    )
+
+    # Robust Simulated Annealing Test
+
+    add_oroptima_test(
+        robust_simulated_annealing_test
+        tests/RobustSimulatedAnnealingTest.cpp
+        RobustSimulatedAnnealingTest
     )
 
     # CLI Integration Tests
